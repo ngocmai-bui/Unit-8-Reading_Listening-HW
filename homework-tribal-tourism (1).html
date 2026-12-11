@@ -1,0 +1,1612 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Homework · Holidays with a difference (Tribal tourism)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Noto+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f1e8; --paper:#fffdf8; --ink:#1d2a2f; --muted:#5d6a6c; --line:#e6ddcd;
+  --teal:#0d5c6b; --teal-2:#14808f; --teal-soft:#e3f1f1;
+  --terra:#d6602a; --terra-soft:#fbe9df; --sun:#f1b23a; --sun-soft:#fdf3dc;
+  --leaf:#2f8a57; --leaf-soft:#e2f3e8; --rose:#c23b3b; --rose-soft:#fbe4e2;
+  --r:18px; --shadow:0 1px 2px rgba(29,42,47,.05),0 8px 24px -12px rgba(29,42,47,.18);
+  --ipa:"Noto Sans","Segoe UI","Lucida Sans Unicode","Arial Unicode MS",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Be Vietnam Pro",system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;font-size:16px;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Fraunces",Georgia,serif;line-height:1.2;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--teal-2)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+
+/* ---------- HERO ---------- */
+.hero{position:relative;overflow:hidden;color:#fff;background:
+  radial-gradient(900px 420px at 90% -10%,rgba(241,178,58,.35),transparent 60%),
+  radial-gradient(700px 380px at -10% 120%,rgba(214,96,42,.45),transparent 60%),
+  linear-gradient(135deg,#0a4652,#0d5c6b 55%,#117383);padding:44px 0 36px}
+.hero::after{content:"";position:absolute;inset:0;background-image:repeating-radial-gradient(circle at 78% 40%,rgba(255,255,255,.06) 0 1px,transparent 1px 22px);pointer-events:none}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1.3fr 1fr;gap:32px;align-items:center}
+.eyebrow{display:inline-flex;gap:8px;align-items:center;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;background:rgba(255,255,255,.14);padding:6px 12px;border-radius:99px}
+.hero h1{font-size:clamp(32px,5vw,52px);margin:14px 0 8px}
+.hero h1 em{font-style:italic;color:#ffd58a}
+.hero p.lead{margin:0 0 18px;opacity:.9;max-width:560px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-size:13px;padding:6px 12px;border-radius:99px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18)}
+.start-card{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(8px);border-radius:22px;padding:22px}
+.start-card label{font-weight:600;font-size:14px;display:block;margin-bottom:8px}
+.start-card input{width:100%;padding:13px 16px;border-radius:12px;border:0;background:#fff;color:var(--ink);font-size:16px}
+.start-card .row{display:flex;gap:10px;margin-top:12px}
+.progress{margin-top:16px}
+.progress .bar{height:10px;background:rgba(255,255,255,.18);border-radius:99px;overflow:hidden}
+.progress .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ffd58a,#f1b23a);border-radius:99px;transition:width .5s}
+.progress small{display:flex;justify-content:space-between;margin-top:6px;opacity:.9}
+
+/* ---------- BUTTONS ---------- */
+.btn{border:0;border-radius:12px;padding:11px 18px;font-weight:600;display:inline-flex;gap:8px;align-items:center;justify-content:center;transition:transform .12s,box-shadow .2s,background .2s}
+.btn:active{transform:scale(.97)}
+.btn-sun{background:var(--sun);color:#3a2600}
+.btn-sun:hover{background:#ffc350}
+.btn-teal{background:var(--teal);color:#fff}
+.btn-teal:hover{background:var(--teal-2)}
+.btn-ghost{background:transparent;border:1.5px solid var(--line);color:var(--ink)}
+.btn-ghost:hover{border-color:var(--teal-2);color:var(--teal)}
+.btn-terra{background:var(--terra);color:#fff}
+.btn[disabled]{opacity:.55;cursor:not-allowed}
+
+/* ---------- TABS ---------- */
+.tabs{position:sticky;top:0;z-index:40;background:rgba(246,241,232,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.tabs .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:10px;padding-bottom:10px;scrollbar-width:none}
+.tabs .wrap::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;border:1.5px solid transparent;background:transparent;padding:8px 14px;border-radius:99px;font-weight:600;font-size:14px;color:var(--muted);display:flex;gap:8px;align-items:center;white-space:nowrap}
+.tab:hover{color:var(--ink);background:#fff}
+.tab.active{background:var(--ink);color:#fff}
+.tab .cnt{font-size:11px;font-weight:700;background:var(--line);color:var(--ink);border-radius:99px;padding:1px 7px}
+.tab.active .cnt{background:rgba(255,255,255,.2);color:#fff}
+.tab .cnt.done{background:var(--leaf);color:#fff}
+
+/* ---------- PANELS ---------- */
+main{padding:28px 0 60px}
+.panel{display:none;animation:fade .35s ease}
+.panel.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.panel-head{margin-bottom:22px}
+.kicker{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--terra)}
+.panel-head h2{font-size:clamp(26px,3.4vw,36px);margin:6px 0 6px}
+.panel-head p{margin:0;color:var(--muted);max-width:760px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:22px;margin-bottom:18px}
+.card h3{font-size:21px;margin-bottom:10px}
+.ex-title{display:flex;gap:12px;align-items:flex-start;margin-bottom:12px}
+.ex-num{flex:0 0 auto;width:34px;height:34px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-weight:700;font-size:15px;font-family:"Be Vietnam Pro"}
+.ex-title h3{margin:3px 0 2px;font-size:19px}
+.ex-title p{margin:0;color:var(--muted);font-size:14.5px}
+.instr{background:var(--sun-soft);border-left:4px solid var(--sun);border-radius:10px;padding:10px 14px;font-size:14.5px;margin:10px 0 14px}
+.instr b{font-weight:700}
+.tip{background:var(--teal-soft);border-radius:12px;padding:12px 14px;font-size:14.5px;margin-top:12px}
+.tip::before{content:"💡 ";}
+.nav-bottom{display:flex;justify-content:space-between;gap:12px;margin-top:26px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+
+/* ---------- THEORY ---------- */
+.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding:0 0 12px 40px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:1px;width:27px;height:27px;border-radius:8px;background:var(--terra-soft);color:var(--terra);font-weight:700;display:grid;place-items:center;font-size:14px}
+.tcard{border-top:5px solid var(--teal)}
+.tcard.t2{border-top-color:var(--terra)}
+.tcard.t3{border-top-color:var(--sun)}
+.tcard.t4{border-top-color:var(--leaf)}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:3px 9px;border-radius:99px;background:var(--teal-soft);color:var(--teal);margin-bottom:8px}
+table.para{width:100%;border-collapse:collapse;font-size:14.5px}
+table.para th,table.para td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+table.para th{font-size:12.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.mini{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.mini-row{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 10px}
+.mini-row code{font-family:inherit;font-weight:600;background:var(--sun-soft);padding:2px 8px;border-radius:6px}
+.mini-row .opts{display:flex;gap:6px}
+.mini-row .opts button{border:1.5px solid var(--line);background:#fff;border-radius:9px;padding:4px 10px;font-size:13px;font-weight:600}
+.mini-row.ok{border-color:var(--leaf);background:var(--leaf-soft)}
+.mini-row.no{border-color:var(--rose);background:var(--rose-soft)}
+.mini-row .why{font-size:13px;color:var(--muted);flex-basis:100%;display:none}
+.mini-row.ok .why,.mini-row.no .why{display:block}
+.mini-row{flex-wrap:wrap}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.vs > div{border-radius:14px;padding:14px;background:#fff;border:1px solid var(--line)}
+.vs h4{margin:0 0 4px;font-size:18px;font-family:"Fraunces",serif}
+.colloc{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.say-chip{border:1.5px solid var(--line);background:#fff;border-radius:99px;padding:6px 12px;font-size:14px;font-weight:500;display:inline-flex;gap:6px;align-items:center}
+.say-chip:hover{border-color:var(--teal-2);color:var(--teal)}
+
+/* ---------- VOCAB ---------- */
+.vtool{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
+.pill-group{display:flex;background:#fff;border:1px solid var(--line);border-radius:12px;padding:4px;gap:2px}
+.pill-group button{border:0;background:transparent;padding:7px 12px;border-radius:9px;font-weight:600;font-size:13.5px;color:var(--muted)}
+.pill-group button.on{background:var(--teal);color:#fff}
+.search{flex:1 1 200px;min-width:180px;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:#fff}
+.vtool select{padding:9px 10px;border-radius:12px;border:1px solid var(--line);background:#fff;font-weight:600;font-size:14px}
+.toggle{display:inline-flex;gap:8px;align-items:center;font-size:14px;font-weight:600;background:#fff;border:1px solid var(--line);padding:8px 12px;border-radius:12px;cursor:pointer;user-select:none}
+.toggle input{accent-color:var(--teal);width:16px;height:16px}
+.howto{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13.5px;color:var(--muted);margin-bottom:16px}
+.howto span{background:#fff;border:1px dashed var(--line);border-radius:99px;padding:4px 10px}
+.vstats{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 14px;min-width:150px}
+.stat b{font-size:22px;font-family:"Fraunces",serif}
+.stat small{display:block;color:var(--muted);font-size:12.5px}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:16px}
+.vcard{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:18px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:10px;position:relative;transition:border-color .2s}
+.vcard.practiced{border-color:#bfe0cb}
+.vcard.correct{border-color:var(--leaf)}
+.vtop{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.vw{font-size:26px;letter-spacing:-.01em}
+.vmeta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:4px}
+.pos{font-size:12px;font-weight:700;font-style:italic;color:var(--terra);background:var(--terra-soft);padding:2px 8px;border-radius:6px}
+.ipa{font-family:var(--ipa);font-size:17px;color:var(--teal)}
+.vgroup{font-size:11.5px;font-weight:700;color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:2px 8px;white-space:nowrap}
+.badges{position:absolute;top:-9px;right:14px;display:flex;gap:4px}
+.badges span{font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px;background:var(--leaf);color:#fff;display:none}
+.vcard.practiced .badges .b1,.vcard.correct .badges .b2{display:inline-block}
+.badges .b1{background:#6fae86}
+.vbtns{display:flex;flex-wrap:wrap;gap:6px}
+.ib{border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:7px 11px;font-size:13.5px;font-weight:600;display:inline-flex;gap:6px;align-items:center;transition:all .15s}
+.ib:hover{border-color:var(--teal-2);color:var(--teal)}
+.ib.rec{border-color:#f0c3b5;color:var(--terra)}
+.ib.rec.on{background:var(--terra);color:#fff;border-color:var(--terra);animation:pulse 1.1s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(214,96,42,.45)}70%{box-shadow:0 0 0 10px rgba(214,96,42,0)}100%{box-shadow:0 0 0 0 rgba(214,96,42,0)}}
+.ib[disabled]{opacity:.4;cursor:not-allowed}
+.ib.listening{background:var(--teal);color:#fff;border-color:var(--teal)}
+.meter{height:5px;border-radius:99px;background:var(--line);overflow:hidden;display:none}
+.meter i{display:block;height:100%;width:calc(var(--lvl,0)*100%);background:linear-gradient(90deg,var(--leaf),var(--sun),var(--terra));transition:width .06s}
+.vcard.recording .meter{display:block}
+.vfb{font-size:13.5px;border-radius:10px;padding:7px 10px;display:none}
+.vfb.show{display:block}
+.vfb.ok{background:var(--leaf-soft);color:#1d5e39}
+.vfb.no{background:var(--rose-soft);color:#8a2626}
+.vfb.info{background:var(--teal-soft);color:var(--teal)}
+.senses{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px}
+.senses > li{border-left:3px solid var(--teal-soft);padding-left:12px}
+.senses .sn{font-size:12px;font-weight:700;color:var(--muted)}
+.def{margin:2px 0;font-size:14.5px}
+.vi{margin:2px 0 6px;font-size:14.5px;font-weight:600;color:var(--terra)}
+.vi::before{content:"🇻🇳 ";font-weight:400}
+.hide-vi .vi{color:transparent;background:var(--line);border-radius:6px;cursor:pointer;user-select:none}
+.hide-vi .vi::before{content:"👆 bấm để xem ";color:var(--muted);font-weight:500}
+.hide-vi .vi.peek{color:var(--terra);background:transparent}
+.hide-vi .vi.peek::before{content:"🇻🇳 "}
+.exs{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:4px}
+.exs li{display:flex;gap:8px;align-items:flex-start;font-size:14.5px;font-style:italic;color:#34474c}
+.exs button{flex:0 0 auto;border:0;background:var(--teal-soft);color:var(--teal);width:26px;height:26px;border-radius:8px;font-size:12px;margin-top:1px}
+.exs mark{background:linear-gradient(transparent 55%,#ffe2a1 55%);color:inherit;font-weight:600;font-style:normal}
+.vnote{font-size:13.5px;background:var(--sun-soft);border-radius:10px;padding:8px 10px}
+.oxf{font-size:12.5px;font-weight:600;text-decoration:none;align-self:flex-start}
+.oxf:hover{text-decoration:underline}
+.empty{padding:30px;text-align:center;color:var(--muted)}
+
+/* ---------- READING ---------- */
+.read-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:22px;align-items:start}
+.passage-card{position:sticky;top:70px;max-height:calc(100vh - 86px);overflow:auto;padding:0}
+.passage-tools{position:sticky;top:0;z-index:2;display:flex;flex-wrap:wrap;gap:6px;padding:12px 16px;background:rgba(255,253,248,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.passage-tools .ib{padding:6px 10px;font-size:13px}
+.passage{padding:20px 24px 26px}
+.passage h3{font-size:28px}
+.passage .sub{font-style:italic;color:var(--muted);margin:4px 0 16px}
+.passage p{margin:0 0 14px;position:relative;font-size:15.5px;line-height:1.75}
+.pn{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:7px;background:var(--ink);color:#fff;font-size:12px;font-weight:700;margin-right:6px;vertical-align:1px;font-style:normal}
+.show-names .nm{background:#cfe9ec;outline:2px solid var(--teal-2);border-radius:4px;padding:0 2px}
+.hl.yellow{background:#ffe48a;border-radius:3px;cursor:pointer}
+.hl.under{text-decoration:underline;text-decoration-color:var(--terra);text-decoration-thickness:2.5px;text-underline-offset:3px;cursor:pointer}
+.choice-list{display:flex;flex-direction:column;gap:10px}
+.crow{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.crow .txt{flex:1 1 260px;font-size:15px}
+.crow .txt b{color:var(--terra);margin-right:4px}
+.choices{display:flex;flex-wrap:wrap;gap:6px}
+.choices button{min-width:40px;border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:6px 11px;font-weight:600;font-size:14px;transition:all .15s}
+.choices button:hover{border-color:var(--teal-2)}
+.choices button.sel{background:var(--teal);color:#fff;border-color:var(--teal)}
+.choices button.correct{background:var(--leaf);border-color:var(--leaf);color:#fff}
+.choices button.wrong{background:var(--rose);border-color:var(--rose);color:#fff}
+.choices button:disabled{cursor:default}
+.summary-box{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;line-height:2.35;font-size:15.5px}
+.summary-box h4{text-align:center;margin:0 0 4px;font-family:"Fraunces",serif;font-size:18px}
+.gap{display:inline-flex;align-items:center;gap:4px;position:relative;vertical-align:middle;line-height:1.3}
+.gap .qn{font-size:12px;font-weight:700;background:var(--ink);color:#fff;border-radius:6px;padding:1px 6px}
+.gap input{width:150px;border:0;border-bottom:2px solid #c9bfae;background:var(--sun-soft);border-radius:6px 6px 0 0;padding:4px 8px;font-weight:600;color:var(--teal);outline:none;transition:all .15s}
+.gap input:focus{border-bottom-color:var(--teal-2);background:#fff;box-shadow:0 0 0 3px var(--teal-soft)}
+.gap.wide input{width:190px}
+.gap .warn{position:absolute;left:24px;top:100%;margin-top:2px;font-size:11.5px;font-weight:600;color:var(--rose);white-space:nowrap;display:none;line-height:1.2}
+.gap.over .warn{display:block}
+.gap.over input{border-bottom-color:var(--rose)}
+.gap.ok input{background:var(--leaf-soft);border-bottom-color:var(--leaf);color:#1d5e39}
+.gap.bad input{background:var(--rose-soft);border-bottom-color:var(--rose);color:#8a2626;text-decoration:line-through}
+.gap .fix{font-size:13px;font-weight:700;color:var(--leaf);display:none}
+.gap.bad .fix{display:inline}
+.plan{width:100%;border-collapse:separate;border-spacing:0 6px;font-size:14px}
+.plan td,.plan th{padding:6px 8px;text-align:left}
+.plan th{font-size:12px;text-transform:uppercase;color:var(--muted);letter-spacing:.04em}
+.plan tr td{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.plan tr td:first-child{border-left:1px solid var(--line);border-radius:10px 0 0 10px;font-weight:700}
+.plan tr td:last-child{border-right:1px solid var(--line);border-radius:0 10px 10px 0}
+.plan select{padding:5px 6px;border-radius:8px;border:1px solid var(--line);background:#fff;font-size:13.5px;max-width:100%}
+.plan .hint{color:transparent;font-weight:600;font-size:13px;user-select:none}
+.plan .hint::before{content:"🔒";color:var(--muted)}
+.plan.show .hint{color:var(--leaf);user-select:auto}
+.plan.show .hint::before{content:""}
+.statement{font-size:15px;background:#fff;border:1px dashed var(--terra);border-radius:12px;padding:10px 14px;font-style:italic;margin:6px 0 10px}
+textarea{width:100%;min-height:84px;border-radius:12px;border:1px solid var(--line);background:#fff;padding:10px 12px;resize:vertical;font-size:15px}
+textarea:focus,.search:focus,.start-card input:focus,.field input:focus{outline:none;box-shadow:0 0 0 3px var(--teal-soft);border-color:var(--teal-2)}
+.people{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin:10px 0;font-size:14.5px}
+.people div{background:#fff;border:1px solid var(--line);border-radius:10px;padding:6px 10px}
+.people b{color:var(--terra);margin-right:6px}
+
+/* ---------- PRACTICE ---------- */
+.sent-list{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:12px;font-size:15.5px;line-height:2}
+.bank{display:flex;flex-wrap:wrap;gap:8px;background:var(--teal-soft);border-radius:14px;padding:12px;margin-bottom:14px;position:sticky;top:62px;z-index:5}
+.bank button{border:1.5px solid #b9dcdf;background:#fff;border-radius:99px;padding:5px 12px;font-weight:600;font-size:14px;color:var(--teal);transition:all .15s}
+.bank button:hover{background:var(--teal);color:#fff}
+.bank button.used{opacity:.4;text-decoration:line-through}
+.bank .lbl{font-size:12.5px;font-weight:700;color:var(--teal);align-self:center;margin-right:4px}
+.story{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;font-size:15.5px;line-height:2.4}
+.story h4{margin:0 0 4px;font-family:"Fraunces",serif;font-size:19px;text-align:center}
+
+/* ---------- LISTENING ---------- */
+.audio-box{display:flex;gap:14px;align-items:center;flex-wrap:wrap;background:var(--ink);color:#fff;border-radius:16px;padding:16px 18px;margin-bottom:18px}
+.audio-box audio{flex:1 1 280px;min-width:240px}
+.audio-box .ico{font-size:30px}
+.audio-box.yt{align-items:flex-start}
+.audio-box.yt .ico{display:none}
+.yt-frame{position:relative;width:100%;max-width:760px;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000}
+.yt-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.types{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;font-size:14.5px;margin-bottom:14px}
+.types div{background:#fff;border:1px solid var(--line);border-radius:10px;padding:6px 10px}
+.types b{color:var(--terra);margin-right:6px}
+
+/* ---------- SPEAKING ---------- */
+.sp-card{display:flex;flex-direction:column;gap:12px}
+.sp-q{font-family:"Fraunces",serif;font-size:21px;line-height:1.35}
+.rec-ui{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:var(--terra-soft);border-radius:14px;padding:12px}
+.rec-big{width:58px;height:58px;border-radius:50%;border:0;background:var(--terra);color:#fff;font-size:22px;display:grid;place-items:center;box-shadow:0 6px 16px -6px rgba(214,96,42,.7)}
+.rec-big.on{animation:pulse 1.1s infinite;background:#b4461a}
+.timer{font-variant-numeric:tabular-nums;font-weight:700;font-size:18px;min-width:56px}
+.rec-ui audio{height:40px;flex:1 1 220px;min-width:200px}
+.rec-ui .meter{display:block;flex:1 1 100%;height:6px}
+.phrases{display:flex;flex-wrap:wrap;gap:6px}
+
+/* ---------- SUBMIT ---------- */
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.field label{font-weight:600;font-size:14.5px}
+.field input,.field select{padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:#fff;font-size:15.5px}
+.check-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.check-list li{display:flex;justify-content:space-between;gap:10px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:14.5px}
+.check-list li.full{border-color:#bfe0cb;background:var(--leaf-soft)}
+.check-list li b{white-space:nowrap}
+.result{display:none}
+.result.show{display:block}
+.score-wrap{display:flex;gap:24px;align-items:center;flex-wrap:wrap}
+.ring{--p:0;width:150px;height:150px;border-radius:50%;background:conic-gradient(var(--leaf) calc(var(--p)*1%),var(--line) 0);display:grid;place-items:center}
+.ring > div{width:118px;height:118px;border-radius:50%;background:var(--paper);display:grid;place-items:center;text-align:center}
+.ring b{font-family:"Fraunces",serif;font-size:34px;line-height:1}
+.ring small{color:var(--muted);font-size:12.5px}
+.breakdown{flex:1 1 300px;display:flex;flex-direction:column;gap:6px}
+.bd{display:grid;grid-template-columns:1fr auto;gap:4px 10px;font-size:14px;align-items:center}
+.bd .b{grid-column:1/-1;height:7px;border-radius:99px;background:var(--line);overflow:hidden}
+.bd .b i{display:block;height:100%;background:var(--leaf);border-radius:99px}
+.msg{border-radius:12px;padding:12px 14px;font-size:14.5px;margin-top:12px;display:none}
+.msg.show{display:block}
+.msg.ok{background:var(--leaf-soft);color:#1d5e39}
+.msg.err{background:var(--rose-soft);color:#8a2626}
+.msg.warn{background:var(--sun-soft);color:#6b4a00}
+.review{display:none;margin-top:14px}
+body.submitted .review{display:block}
+.review details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.review summary{font-weight:700;cursor:pointer;color:var(--teal)}
+.rv{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;padding:10px 0;border-bottom:1px dashed var(--line);font-size:14.5px}
+.rv:last-child{border-bottom:0}
+.rv .q{font-weight:700;width:30px;height:24px;border-radius:7px;display:grid;place-items:center;font-size:12.5px;color:#fff;background:var(--leaf)}
+.rv.bad .q{background:var(--rose)}
+.rv .ans{color:var(--muted)}
+.rv .ans b{color:var(--ink)}
+.rv .exp{grid-column:2;color:#34474c}
+.rv .exp q{font-style:italic;background:var(--sun-soft);padding:0 4px;border-radius:4px;quotes:"“" "”"}
+body.submitted .lockable{pointer-events:none}
+
+/* ---------- MISC ---------- */
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(30px);background:var(--ink);color:#fff;padding:11px 18px;border-radius:12px;font-size:14.5px;opacity:0;transition:all .3s;z-index:100;max-width:92vw;text-align:center;pointer-events:none}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.modal{position:fixed;inset:0;background:rgba(20,30,34,.5);display:none;place-items:center;z-index:90;padding:20px}
+.modal.show{display:grid}
+.modal .box{background:var(--paper);border-radius:20px;padding:24px;max-width:440px;width:100%;box-shadow:0 30px 60px -20px rgba(0,0,0,.4)}
+.modal h3{font-size:22px;margin-bottom:8px}
+.modal .row{display:flex;gap:10px;justify-content:flex-end;margin-top:18px;flex-wrap:wrap}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:24px 0 40px}
+.spin{width:16px;height:16px;border:2.5px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:sp 0.8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+
+@media (max-width:900px){
+  .hero .wrap{grid-template-columns:1fr}
+  .read-grid{grid-template-columns:1fr}
+  .passage-card{position:relative;top:0;max-height:none}
+  .grid2,.grid3{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .wrap{padding:0 14px}
+  .card{padding:16px}
+  .vgrid{grid-template-columns:1fr}
+  .types,.people,.vs{grid-template-columns:1fr}
+  .gap input{width:120px}
+  .gap.wide input{width:150px}
+  .passage{padding:16px}
+  .bank{position:static}
+}
+</style>
+</head>
+<body>
+
+<!-- ================= HERO ================= -->
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">🧭 Homework · Complete IELTS Bands 4–5</span>
+      <h1>Holidays <em>with a difference</em></h1>
+      <p class="lead">Bài tập về nhà: <b>Tribal tourism</b> — ôn lý thuyết, học & luyện phát âm từ vựng, làm Reading, Vocabulary, Listening, Speaking rồi nộp bài cho cô.</p>
+      <div class="chips">
+        <span class="chip">📘 Lý thuyết</span><span class="chip">🔤 51 từ vựng + ghi âm</span><span class="chip">📖 Reading Q1–13</span><span class="chip">✏️ Key vocabulary</span><span class="chip">🎧 Listening</span><span class="chip">🎙️ Speaking</span>
+      </div>
+    </div>
+    <div class="start-card">
+      <label for="nameTop">Họ và tên của em</label>
+      <input id="nameTop" data-bind="name" placeholder="VD: Nguyễn Minh Anh" autocomplete="name">
+      <div class="row">
+        <button class="btn btn-sun" style="flex:1" data-goto="theory">Bắt đầu làm bài →</button>
+      </div>
+      <div class="progress">
+        <div class="bar"><i id="progBar"></i></div>
+        <small><span id="progTxt">0 / 0 câu đã làm</span><span id="saveTxt">💾 Tự động lưu</span></small>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ================= TABS ================= -->
+<nav class="tabs" aria-label="Các phần bài tập">
+  <div class="wrap" id="tabs">
+    <button class="tab active" data-tab="theory">📘 Lý thuyết</button>
+    <button class="tab" data-tab="vocab">🔤 Từ vựng <span class="cnt" id="cnt-vocab">0/51</span></button>
+    <button class="tab" data-tab="reading">📖 Reading <span class="cnt" id="cnt-reading">0</span></button>
+    <button class="tab" data-tab="practice">✏️ Vocabulary <span class="cnt" id="cnt-practice">0</span></button>
+    <button class="tab" data-tab="listening">🎧 Listening <span class="cnt" id="cnt-listening">0</span></button>
+    <button class="tab" data-tab="speaking">🎙️ Speaking</button>
+    <button class="tab" data-tab="submit">📨 Nộp bài</button>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<!-- ================= THEORY ================= -->
+<section class="panel active" id="p-theory">
+  <div class="panel-head">
+    <span class="kicker">Phần 1 · Ôn lại bài trên lớp</span>
+    <h2>Nhớ "công thức" trước khi làm bài</h2>
+    <p>Đọc kỹ các thẻ dưới đây (khoảng 5 phút). Mỗi dạng bài IELTS có cách làm riêng — làm đúng các bước sẽ giúp em tìm đáp án nhanh và chắc chắn hơn.</p>
+  </div>
+
+  <div class="grid2">
+    <div class="card tcard">
+      <span class="tag">Reading · Summary completion</span>
+      <h3>5 bước làm bài điền tóm tắt</h3>
+      <ol class="steps">
+        <li><b>Đọc tiêu đề + lướt cả đoạn tóm tắt</b> để biết nó nói về phần nào của bài.</li>
+        <li><b>Đoán loại từ</b> cho mỗi chỗ trống bằng cách nhìn từ đứng trước & sau. <br><i>places that are ___</i> → tính từ; <i>a ___</i> → danh từ số ít; <i>different ___</i> + động từ không -s → danh từ số nhiều.</li>
+        <li><b>Tìm đoạn văn chứa thông tin.</b> Câu hỏi thường đi <u>theo thứ tự</u> của bài đọc.</li>
+        <li><b>Tìm từ đồng nghĩa (paraphrase)</b>, đừng chỉ tìm từ y hệt.</li>
+        <li><b>Chép đúng từ trong bài</b>, kiểm tra chính tả, số ít/số nhiều và đếm số từ.</li>
+      </ol>
+    </div>
+
+    <div class="card tcard t2">
+      <span class="tag">Quy tắc giới hạn từ</span>
+      <h3>NO MORE THAN TWO WORDS AND/OR A NUMBER</h3>
+      <p style="margin:0 0 6px">= tối đa <b>2 từ</b>, hoặc <b>1 con số</b>, hoặc <b>2 từ + 1 con số</b>. Viết quá số từ → <b>sai</b>, dù ý đúng. Mạo từ <i>a/the</i> cũng tính là 1 từ!</p>
+      <p style="margin:0;font-size:14px;color:var(--muted)">Thử nhanh: đáp án nào <b>hợp lệ</b>?</p>
+      <div class="mini" id="miniQuiz"></div>
+    </div>
+
+    <div class="card tcard t3">
+      <span class="tag">Paraphrase</span>
+      <h3>Bài đọc và câu hỏi nói cùng ý bằng từ khác</h3>
+      <table class="para">
+        <tr><th>Trong câu hỏi</th><th>Trong bài đọc</th></tr>
+        <tr><td>Currently</td><td>At the moment</td></tr>
+        <tr><td>how people live</td><td>way of life</td></tr>
+        <tr><td>(things) they are not familiar with</td><td>(live) in a way they never have before</td></tr>
+        <tr><td>show that …</td><td>have been found to be …</td></tr>
+        <tr><td>not good</td><td>negative</td></tr>
+        <tr><td>behave</td><td>act</td></tr>
+      </table>
+      <p class="tip">Khi đọc thấy một cụm "cùng nghĩa" với câu hỏi, đáp án thường nằm ngay trong câu đó hoặc câu kế bên.</p>
+    </div>
+
+    <div class="card tcard t4">
+      <span class="tag">Reading · Matching features</span>
+      <h3>Nối câu với người nói</h3>
+      <ol class="steps">
+        <li><b>Scan tên riêng</b> (chữ viết hoa) và gạch chân/tô màu tất cả các tên.</li>
+        <li><b>Đọc kỹ 2–4 câu quanh mỗi tên</b> — người đó nói/làm gì?</li>
+        <li><b>Gạch chân từ khoá</b> trong mỗi câu (statement).</li>
+        <li><b>So khớp ý nghĩa</b>, không so khớp từ: <i>"refused a place"</i> ≈ <i>"won't take anyone … unsuitable"</i>.</li>
+        <li>Lưu ý <b>NB</b>: một chữ cái (A–D) có thể dùng <u>nhiều lần</u>; câu hỏi <u>không</u> theo thứ tự bài đọc.</li>
+      </ol>
+    </div>
+
+    <div class="card tcard">
+      <span class="tag">Listening · Sentence completion</span>
+      <h3>Nghe điền câu</h3>
+      <ol class="steps">
+        <li><b>Đọc trước câu hỏi</b> trong thời gian được cho; gạch chân từ khoá.</li>
+        <li><b>Đoán loại thông tin</b>: một con số? một địa điểm? một hành động (V-ing)?</li>
+        <li><b>Nghe từ khoá đứng trước chỗ trống</b> — đáp án sắp xuất hiện.</li>
+        <li><b>Viết đúng chính tả</b>, đúng số ít/số nhiều, đúng giới hạn từ.</li>
+      </ol>
+    </div>
+
+    <div class="card tcard t2">
+      <span class="tag">Vocabulary</span>
+      <h3>tourism hay tourist?</h3>
+      <div class="vs">
+        <div><h4>tourism</h4><span class="ipa">/ˈtʊərɪzəm/</span><p style="margin:6px 0 0;font-size:14.5px"><b>ngành / hoạt động du lịch</b><br>Danh từ <u>không đếm được</u><br><i>Tribal tourism, mass tourism, Tourism is growing.</i></p></div>
+        <div><h4>tourist(s)</h4><span class="ipa">/ˈtʊərɪst/</span><p style="margin:6px 0 0;font-size:14.5px"><b>khách du lịch</b> (người)<br>Danh từ <u>đếm được</u>; đứng trước danh từ khác như tính từ:<br><i>tourist season, tourist numbers</i></p></div>
+      </div>
+      <p class="tip">Chỗ trống chỉ <b>người</b> → tourist(s). Chỉ <b>ngành/hoạt động</b> → tourism. Đứng <b>trước một danh từ</b> → thường là tourist.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>🔊 Collocations của bài — bấm để nghe</h3>
+    <div class="colloc" id="collocs"></div>
+  </div>
+
+  <div class="nav-bottom"><span></span><button class="btn btn-teal" data-goto="vocab">Tiếp: Từ vựng →</button></div>
+</section>
+
+<!-- ================= VOCAB ================= -->
+<section class="panel" id="p-vocab">
+  <div class="panel-head">
+    <span class="kicker">Phần 2 · Từ vựng & phát âm</span>
+    <h2>Học từ – nghe – ghi âm – so sánh</h2>
+    <p>Với mỗi từ: nghe mẫu, đọc to, ghi âm giọng mình rồi nghe lại để so sánh. Hãy luyện <b>ít nhất 20 từ</b> (cô sẽ xem số từ em đã luyện khi nộp bài). Phiên âm theo giọng Anh (UK).</p>
+  </div>
+
+  <div class="howto"><span>🔊 Nghe mẫu</span>→<span>🐢 Nghe chậm</span>→<span>🎙 Ghi âm (tối đa 5 giây)</span>→<span>▶ Nghe lại</span>→<span>🔁 So sánh mẫu + giọng em</span>→<span>🎯 Máy chấm (Chrome/Edge)</span></div>
+
+  <div class="vstats">
+    <div class="stat"><b id="stPract">0</b> / 51<small>từ đã ghi âm</small></div>
+    <div class="stat"><b id="stCorrect">0</b> / 51<small>từ máy nghe đúng 🎯</small></div>
+  </div>
+
+  <div class="vtool">
+    <div class="pill-group" id="grpFilter">
+      <button class="on" data-g="all">Tất cả</button>
+      <button data-g="r">Reading</button>
+      <button data-g="k1">Key vocab 1</button>
+      <button data-g="k2">Key vocab 2</button>
+      <button data-g="todo">Chưa luyện</button>
+    </div>
+    <input class="search" id="vSearch" placeholder="🔎 Tìm từ (tiếng Anh hoặc tiếng Việt)…">
+    <div class="pill-group" id="accentPick">
+      <button class="on" data-a="en-GB">🇬🇧 UK</button>
+      <button data-a="en-US">🇺🇸 US</button>
+    </div>
+    <select id="ratePick" aria-label="Tốc độ đọc">
+      <option value="0.7">Tốc độ 0.7×</option>
+      <option value="0.85" selected>Tốc độ 0.85×</option>
+      <option value="1">Tốc độ 1×</option>
+    </select>
+    <label class="toggle"><input type="checkbox" id="hideVi"> Ẩn nghĩa TV (tự kiểm tra)</label>
+  </div>
+
+  <div class="vgrid" id="vgrid"></div>
+
+  <div class="nav-bottom"><button class="btn btn-ghost" data-goto="theory">← Lý thuyết</button><button class="btn btn-teal" data-goto="reading">Tiếp: Reading →</button></div>
+</section>
+
+<!-- ================= READING ================= -->
+<section class="panel" id="p-reading">
+  <div class="panel-head">
+    <span class="kicker">Phần 3 · Reading</span>
+    <h2>Summary completion & Matching features</h2>
+    <p>Bài đọc ở bên trái. Em có thể <b>bôi đen chữ rồi bấm 🖍 Tô vàng / U Gạch chân</b> để đánh dấu từ khoá như trên giấy. Bấm vào chỗ đã tô để xoá.</p>
+  </div>
+
+  <div class="read-grid">
+    <!-- PASSAGE -->
+    <div class="card passage-card">
+      <div class="passage-tools">
+        <button class="ib" data-mark="yellow">🖍 Tô vàng</button>
+        <button class="ib" data-mark="under"><u>U</u> Gạch chân</button>
+        <button class="ib" id="btnNames">👤 Hiện tên người</button>
+        <button class="ib" id="btnClearHl">⌫ Xoá đánh dấu</button>
+        <button class="ib" id="btnReadAloud">🔊 Nghe bài đọc</button>
+      </div>
+      <div class="passage hl-zone" id="passage">
+        <h3>Holidays with a difference</h3>
+        <p class="sub">Tribal tourism is becoming more popular. But at what cost to the locals?</p>
+        <p><span class="pn">1</span>Tribal tourism is a relatively new type of tourism. It involves travellers going to remote destinations, staying with local people and learning about their culture and way of life. They stay in local accommodation, share facilities with local people, and join in with meals and celebrations. At the moment, less than one percent of holidays are tribal tourism holidays, but this is set to change.</p>
+        <p><span class="pn">2</span>Tribal tourism is often compared with foreign exchange visits. However, a foreign exchange involves staying with people who often share the same values. Tribal tourism takes visitors to places where the lifestyle is very different from that in their home location. Those who have been on a tribal holiday explain that experiencing this lifestyle is the main attraction. They say that it offers them the chance to live in a way they never have before.</p>
+        <p><span class="pn">3</span>Not everyone is convinced that tribal tourism is a good thing, and opinions are divided. The argument is about whether or not it helps the local population, or whether it exploits them. The main problem is that, because tribal tourism is relatively new, the long-term effects on local populations have not been studied in much detail. Where studies have been carried out, the effects have been found to be negative.</p>
+        <p><span class="pn">4</span>Travel writer <span class="nm">Ian Coleman</span> recalls a recent trip to Guatemala, where he saw an example of this. 'There is a village with a statue of a man called Maximon, who has a special spiritual meaning for the local tribe,' he explains. 'The statue is kept indoors, and once a year the locals bring him out and carry him around the village. However, visitors now pay money for them to bring the statue out and carry it around, while they take photographs. As a result, Maximon has lost his original meaning, and is now just another tourist attraction.'</p>
+        <p><span class="pn">5</span>So, is it possible to experience an exotic culture without harming it in some way? 'With a bit of thought, we can maximise the positive impacts and minimise the negative,' says travel company director <span class="nm">Hilary Waterhouse</span>. 'Remember that you are there not only to experience a different culture, but to help it in some way. Tourists bring money to the community, which the community can invest in local projects. However, this does not mean you can act the way you might do back home. The most important thing is to show respect, learn about, and be aware of, local customs and traditions. Always remember you're a guest.'</p>
+        <p><span class="pn">6</span><span class="nm">Dawn Baker</span>, manager of travel company Footprints, runs tours to tribal areas in Peru. 'Good companies specialising in tribal tours are very careful about who they allow on their tours,' she says. 'They won't take anyone they feel is unsuitable.' <span class="nm">Baker</span> offers reading recommendations so that visitors can read about the country and its cultures. 'The rewards of a trip to this country are priceless, and the more you know in advance, the more priceless they are.'</p>
+        <p><span class="pn">7</span>Tribal tourism travellers are often surprised at how basic their facilities are when they get there. 'It's not for everyone, but for me it was all part of the experience,' says <span class="nm">Jamie White</span>, who has recently returned from a trip to Borneo. 'We stayed in the same huts that everyone was living in, with no running water and no electricity. It was basic, but it was an ethical way to travel. Being comfortable means you use more local resources and so have more of an environmental impact.'</p>
+      </div>
+    </div>
+
+    <!-- QUESTIONS -->
+    <div class="lockable-wrap">
+      <div class="card">
+        <div class="ex-title"><span class="ex-num">1</span><div><h3>Đoán trước – kiểm tra sau</h3><p>Exercise 1 & 2</p></div></div>
+        <div class="instr">Đọc tiêu đề & dòng phụ đề, đoán xem bài sẽ nói gì. Sau đó <b>đọc lướt</b> bài và chọn: bài đọc <b>CÓ</b> hay <b>KHÔNG</b> nói điều này?</div>
+        <div class="choice-list">
+          <div class="crow"><span class="txt"><b>a</b>Tribal tourism holidays are not the same as other types of holiday.</span><div data-choice="pre:a" data-opts="yes|no" data-labels="✓ Có|✗ Không"></div></div>
+          <div class="crow"><span class="txt"><b>b</b>Tribal tourism involves meeting local people.</span><div data-choice="pre:b" data-opts="yes|no" data-labels="✓ Có|✗ Không"></div></div>
+          <div class="crow"><span class="txt"><b>c</b>Tribal tourism is dangerous.</span><div data-choice="pre:c" data-opts="yes|no" data-labels="✓ Có|✗ Không"></div></div>
+          <div class="crow"><span class="txt"><b>d</b>More and more people are going on tribal holidays.</span><div data-choice="pre:d" data-opts="yes|no" data-labels="✓ Có|✗ Không"></div></div>
+          <div class="crow"><span class="txt"><b>e</b>Tribal tourism has its disadvantages for some people.</span><div data-choice="pre:e" data-opts="yes|no" data-labels="✓ Có|✗ Không"></div></div>
+          <div class="crow"><span class="txt"><b>f</b>Tribal holidays are very expensive.</span><div data-choice="pre:f" data-opts="yes|no" data-labels="✓ Có|✗ Không"></div></div>
+        </div>
+        <div class="review" data-review="pre"></div>
+      </div>
+
+      <div class="card">
+        <div class="ex-title"><span class="ex-num">2</span><div><h3>Lên kế hoạch trước khi điền</h3><p>Exercise 3 · không tính điểm</p></div></div>
+        <div class="instr">Đọc đoạn tóm tắt ở bài 3. Với mỗi chỗ trống: <b>(1)</b> cần loại từ gì? <b>(2)</b> thông tin nằm ở đoạn nào (¶1–¶7)? Làm xong bấm <b>Xem gợi ý</b> để tự kiểm tra.</div>
+        <div style="overflow-x:auto">
+        <table class="plan" id="planTable">
+          <tr><th>Gap</th><th>Loại từ</th><th>Đoạn</th><th>Gợi ý</th></tr>
+        </table>
+        </div>
+        <button class="btn btn-ghost" style="margin-top:8px" id="btnPlan">👀 Xem gợi ý</button>
+      </div>
+
+      <div class="card">
+        <div class="ex-title"><span class="ex-num">3</span><div><h3>Questions 1–8</h3><p>Summary completion</p></div></div>
+        <div class="instr">Complete the summary below. Choose <b>NO MORE THAN TWO WORDS AND/OR A NUMBER</b> from the passage for each answer.</div>
+        <div class="summary-box">
+          <h4>Tribal tourism</h4>
+          People who take a tribal tourism holiday visit places that are <span data-gap="summary:1" data-limit="1"></span>. When they are there, they find out about the local <span data-gap="summary:2" data-limit="1"></span> and how people live. Currently, tribal tourism accounts for less than <span data-gap="summary:3" data-limit="1"></span> of the tourism industry.
+          Tribal tourism holidays are different from foreign exchange visits because the travellers and the people they meet have different <span data-gap="summary:4" data-limit="1"></span>. Tribal tourism travellers experience a <span data-gap="summary:5" data-limit="1"></span> that they are not familiar with. For them, this is its <span data-gap="summary:6" data-limit="1"></span>. However, some people argue that <span data-gap="summary:7" data-limit="1"></span> do not benefit from this kind of tourism. <span data-gap="summary:8" data-limit="1"></span> show that the effects of tribal tourism are not good.
+        </div>
+        <p class="tip">Ô chuyển viền đỏ khi em viết <b>quá 2 từ</b> hoặc quá 1 con số — kiểm tra lại nhé!</p>
+        <div class="review" data-review="summary"></div>
+      </div>
+
+      <div class="card">
+        <div class="ex-title"><span class="ex-num">4</span><div><h3>Làm mẫu Matching features</h3><p>Exercise 5</p></div></div>
+        <p style="margin:0 0 6px"><b>Bước 1.</b> Tìm 4 tên người trong bài và tô màu (dùng 🖍 hoặc bấm <b>👤 Hiện tên người</b> để kiểm tra).</p>
+        <p style="margin:0 0 6px"><b>Bước 2.</b> Gạch chân từ khoá trong câu sau (bôi đen → <u>U</u>):</p>
+        <div class="statement hl-zone">'Some people may be refused a place on a tribal tour.'</div>
+        <p style="margin:0 0 6px"><b>Bước 3.</b> The statement can be matched with:</p>
+        <div data-choice="ex5:1" data-opts="A|B|C|D" data-labels="A Ian Coleman|B Hilary Waterhouse|C Dawn Baker|D Jamie White"></div>
+        <p style="margin:12px 0 6px"><b>Bước 4.</b> Chép lại câu trong bài cho em biết đáp án này đúng:</p>
+        <textarea data-k="ex5ev" placeholder="Chép câu từ bài đọc…"></textarea>
+        <div class="review" data-review="ex5"></div>
+      </div>
+
+      <div class="card">
+        <div class="ex-title"><span class="ex-num">5</span><div><h3>Questions 9–13</h3><p>Exercise 6 & 7 · Matching features</p></div></div>
+        <div class="instr"><b>Exercise 6:</b> Gạch chân từ khoá trong mỗi câu 9–13 trước. <b>Exercise 7:</b> Match each statement with the correct person, <b>A–D</b>. <i>NB You may use any letter more than once.</i></div>
+        <div class="people"><div><b>A</b>Ian Coleman</div><div><b>B</b>Hilary Waterhouse</div><div><b>C</b>Dawn Baker</div><div><b>D</b>Jamie White</div></div>
+        <div class="choice-list hl-zone">
+          <div class="crow"><span class="txt"><b>9</b>Travellers may need to change the way they behave.</span><div data-choice="match:9" data-opts="A|B|C|D"></div></div>
+          <div class="crow"><span class="txt"><b>10</b>Some travellers would not enjoy living the way that the local people do.</span><div data-choice="match:10" data-opts="A|B|C|D"></div></div>
+          <div class="crow"><span class="txt"><b>11</b>Tribal tourism can have benefits for local people.</span><div data-choice="match:11" data-opts="A|B|C|D"></div></div>
+          <div class="crow"><span class="txt"><b>12</b>Some travellers make local people do things that they would not normally do.</span><div data-choice="match:12" data-opts="A|B|C|D"></div></div>
+          <div class="crow"><span class="txt"><b>13</b>Learning about a place before you go there makes your trip much more satisfying.</span><div data-choice="match:13" data-opts="A|B|C|D"></div></div>
+        </div>
+        <div class="review" data-review="match"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="nav-bottom"><button class="btn btn-ghost" data-goto="vocab">← Từ vựng</button><button class="btn btn-teal" data-goto="practice">Tiếp: Vocabulary →</button></div>
+</section>
+
+<!-- ================= PRACTICE ================= -->
+<section class="panel" id="p-practice">
+  <div class="panel-head">
+    <span class="kicker">Phần 4 · Vocabulary practice</span>
+    <h2>tourism/tourist & Key vocabulary</h2>
+    <p>Gõ đáp án vào ô, hoặc <b>bấm vào ô trống rồi bấm một từ trong khung</b> để điền nhanh. Từ đã dùng sẽ bị gạch đi.</p>
+  </div>
+
+  <div class="card">
+    <div class="ex-title"><span class="ex-num">1</span><div><h3>tourism or tourist?</h3><p>Complete these sentences using <i>tourism, tourist</i> or <i>tourists</i>.</p></div></div>
+    <ol class="sent-list">
+      <li>1. Tribal <span data-gap="tt:1"></span> is becoming more popular.</li>
+      <li>2. Hotel prices can double during the <span data-gap="tt:2"></span> season.</li>
+      <li>3. <span data-gap="tt:3"></span> numbers in the region have increased dramatically in the last two years.</li>
+      <li>4. <span data-gap="tt:4"></span> is relatively new in my city.</li>
+      <li>5. Many people believe that mass <span data-gap="tt:5"></span> is responsible for a lot of environmental problems.</li>
+      <li>6. There are no longer enough hotels to deal with the huge number of <span data-gap="tt:6"></span> who visit the city.</li>
+    </ol>
+    <div class="review" data-review="tt"></div>
+  </div>
+
+  <div class="card">
+    <div class="ex-title"><span class="ex-num">2</span><div><h3>A holiday to forget? — Part 1</h3><p>Key vocabulary · Complete the passage with words or phrases from the box.</p></div></div>
+    <div class="bank" data-bank="kv1"><span class="lbl">Word box:</span></div>
+    <div class="story">
+      <h4>A holiday to forget?</h4>
+      The first two days of my holiday last year were <span data-gap="kv1:1"></span>, but for all the wrong reasons. I had seen an advertisement for a <span data-gap="kv1:2"></span> in the newspaper. It said 'Enjoy a <span data-gap="kv1:3"></span> two-week <span data-gap="kv1:4"></span> tour around the Parakeet Islands, accompanied by a qualified, experienced <span data-gap="kv1:5"></span>'. As I really needed a <span data-gap="kv1:6"></span> and had never visited the region, I decided to go. Things got off to a bad start at the airport when there was a seven-hour <span data-gap="kv1:7"></span> for the flight. When the <span data-gap="kv1:8"></span> finally arrived, I almost decided not to get on it. It was ancient, and I really didn't think it would be <span data-gap="kv1:9"></span> of getting us there. I was beginning to find the whole thing a bit <span data-gap="kv1:10"></span>.
+    </div>
+    <div class="review" data-review="kv1"></div>
+  </div>
+
+  <div class="card">
+    <div class="ex-title"><span class="ex-num">3</span><div><h3>A holiday to forget? — Part 2</h3><p>Key vocabulary · Complete the passage with words or phrases from the box.</p></div></div>
+    <div class="bank" data-bank="kv2"><span class="lbl">Word box:</span></div>
+    <div class="story">
+      The flight to the Parakeet Islands took 26 hours, and I think we must have landed in every <span data-gap="kv2:11"></span> except Antarctica on the way there! We eventually reached the <span data-gap="kv2:12"></span> where we were going to stay for our first two nights. I must admit that the view of the beach from my window was <span data-gap="kv2:13"></span>, we were <span data-gap="kv2:14"></span> of several restaurants, and a lot of <span data-gap="kv2:15"></span>, such as sailing and beach volleyball, were available on the beach. There were also some interesting-looking historical <span data-gap="kv2:16"></span> in the area. Unfortunately, we were also close to a large, busy <span data-gap="kv2:17"></span> area, which meant it was quite noisy. Secondly, the rooms were small and the furniture was scruffy and <span data-gap="kv2:18"></span>. Most worrying, however, there was <span data-gap="kv2:19"></span> of mice under the beds. I know that things are different <span data-gap="kv2:20"></span>, but I don't think <i>anyone</i> would have found this acceptable.
+    </div>
+    <div class="review" data-review="kv2"></div>
+  </div>
+
+  <div class="nav-bottom"><button class="btn btn-ghost" data-goto="reading">← Reading</button><button class="btn btn-teal" data-goto="listening">Tiếp: Listening →</button></div>
+</section>
+
+<!-- ================= LISTENING ================= -->
+<section class="panel" id="p-listening">
+  <div class="panel-head">
+    <span class="kicker">Phần 5 · Listening</span>
+    <h2>Sentence completion</h2>
+    <p>Làm <b>Bài 1 (dự đoán)</b> trước khi nghe. Sau đó nghe track 18 và điền Questions 1–6.</p>
+  </div>
+
+  <div class="audio-box" id="audioBox">
+    <span class="ico">🎧</span>
+    <div id="audioSlot" style="flex:1 1 280px"></div>
+  </div>
+
+  <div class="card">
+    <div class="ex-title"><span class="ex-num">1</span><div><h3>Dự đoán loại thông tin</h3><p>Exercise 1 · Match the type of information you need, a–h, with Questions 1–6. There are <b>two</b> types you do not need.</p></div></div>
+    <div class="types">
+      <div><b>a</b>an amount of money</div><div><b>b</b>a person's job</div>
+      <div><b>c</b>a form of transport</div><div><b>d</b>something you create with a camera</div>
+      <div><b>e</b>a meeting place</div><div><b>f</b>something that you should see</div>
+      <div><b>g</b>something you should not do</div><div><b>h</b>you will pay less if you use this when you buy something</div>
+    </div>
+    <div class="choice-list">
+      <div class="crow"><span class="txt"><b>1</b>Make sure you get on ______ at the beginning and end of the trip.</span><div data-choice="lis1:1" data-opts="a|b|c|d|e|f|g|h"></div></div>
+      <div class="crow"><span class="txt"><b>2</b>Go to the ______ if you get separated from the guide.</span><div data-choice="lis1:2" data-opts="a|b|c|d|e|f|g|h"></div></div>
+      <div class="crow"><span class="txt"><b>3</b>The ______ card entitles you to a discount on food and drink in the palace.</span><div data-choice="lis1:3" data-opts="a|b|c|d|e|f|g|h"></div></div>
+      <div class="crow"><span class="txt"><b>4</b>Get permission from the locals before taking their ______.</span><div data-choice="lis1:4" data-opts="a|b|c|d|e|f|g|h"></div></div>
+      <div class="crow"><span class="txt"><b>5</b>Local people will accept ______ less than the price they have asked for souvenirs.</span><div data-choice="lis1:5" data-opts="a|b|c|d|e|f|g|h"></div></div>
+      <div class="crow"><span class="txt"><b>6</b>Avoid ______ the statue of King Hupugarta.</span><div data-choice="lis1:6" data-opts="a|b|c|d|e|f|g|h"></div></div>
+    </div>
+    <div class="review" data-review="lis1"></div>
+  </div>
+
+  <div class="card">
+    <div class="ex-title"><span class="ex-num">2</span><div><h3>Questions 1–6</h3><p>Exercise 2 · Now listen and answer.</p></div></div>
+    <div class="instr">Complete the sentences below. Write <b>NO MORE THAN TWO WORDS AND/OR A NUMBER</b> for each answer.</div>
+    <ol class="sent-list">
+      <li>1. Make sure you get on <span data-gap="lis2:1" data-limit="1"></span> at the beginning and end of the trip.</li>
+      <li>2. Go to the <span data-gap="lis2:2" data-limit="1"></span> if you get separated from the guide.</li>
+      <li>3. The <span data-gap="lis2:3" data-limit="1"></span> card entitles you to a discount on food and drink in the palace.</li>
+      <li>4. Get permission from the locals before taking their <span data-gap="lis2:4" data-limit="1"></span>.</li>
+      <li>5. Local people will accept <span data-gap="lis2:5" data-limit="1"></span> less than the price they have asked for souvenirs.</li>
+      <li>6. Avoid <span data-gap="lis2:6" data-limit="1"></span> the statue of King Hupugarta.</li>
+    </ol>
+    <p class="tip" id="lisNote">Cô sẽ chấm phần này và gửi nhận xét cho em.</p>
+    <div class="review" data-review="lis2"></div>
+  </div>
+
+  <div class="nav-bottom"><button class="btn btn-ghost" data-goto="practice">← Vocabulary</button><button class="btn btn-teal" data-goto="speaking">Tiếp: Speaking →</button></div>
+</section>
+
+<!-- ================= SPEAKING ================= -->
+<section class="panel" id="p-speaking">
+  <div class="panel-head">
+    <span class="kicker">Phần 6 · Speaking (luyện riêng, không ai nghe ngoài em)</span>
+    <h2>Nói về tribal tourism</h2>
+    <p>Ghi chú ý chính → ghi âm câu trả lời (30–60 giây) → nghe lại → ghi âm lần 2 tốt hơn. Cố gắng dùng ít nhất <b>3 từ mới</b> của bài. Nếu cô yêu cầu, em bấm <b>⬇ Tải file</b> và gửi qua Teams.</p>
+  </div>
+  <div class="grid2" id="spGrid"></div>
+  <div class="nav-bottom"><button class="btn btn-ghost" data-goto="listening">← Listening</button><button class="btn btn-teal" data-goto="submit">Tiếp: Nộp bài →</button></div>
+</section>
+
+<!-- ================= SUBMIT ================= -->
+<section class="panel" id="p-submit">
+  <div class="panel-head">
+    <span class="kicker">Phần 7 · Nộp bài</span>
+    <h2>Kiểm tra lại và gửi cho cô</h2>
+    <p>Sau khi nộp, em sẽ thấy điểm và <b>giải thích đáp án</b> ở từng phần.</p>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h3>Thông tin của em</h3>
+      <div class="field"><label for="nameSub">Họ và tên *</label><input id="nameSub" data-bind="name" placeholder="VD: Nguyễn Minh Anh"></div>
+      <div class="field"><label for="hard">Phần nào em thấy khó nhất?</label>
+        <select id="hard" data-k="hard">
+          <option value="">— Chọn —</option>
+          <option>Lý thuyết / cách làm bài</option>
+          <option>Từ vựng & phát âm</option>
+          <option>Reading – Summary completion</option>
+          <option>Reading – Matching features</option>
+          <option>Vocabulary – Key vocabulary</option>
+          <option>Listening</option>
+          <option>Speaking</option>
+          <option>Không có phần nào quá khó</option>
+        </select>
+      </div>
+      <div class="field"><label for="question">Câu hỏi / lời nhắn cho cô (không bắt buộc)</label><textarea id="question" data-k="question" placeholder="Em chưa hiểu vì sao câu … lại là …"></textarea></div>
+    </div>
+
+    <div class="card">
+      <h3>Tiến độ</h3>
+      <ul class="check-list" id="checkList"></ul>
+      <div class="msg warn" id="msgWarn"></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
+        <button class="btn btn-terra" id="btnSubmit" style="flex:1">📨 Nộp bài</button>
+      </div>
+      <div class="msg" id="msgSend"></div>
+    </div>
+  </div>
+
+  <div class="card result" id="resultCard">
+    <h3>🎉 Kết quả của em</h3>
+    <div class="score-wrap">
+      <div class="ring" id="ring"><div><span><b id="scoreBig">0</b><br><small id="scoreSmall">/ 0 câu</small></span></div></div>
+      <div class="breakdown" id="breakdown"></div>
+    </div>
+    <p class="tip">Vào từng phần (Reading, Vocabulary, Listening) để xem đáp án đúng – sai và <b>giải thích</b> chi tiết. Câu sai: đọc lại câu chứng minh trong bài và tự sửa vào vở.</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <button class="btn btn-teal" data-goto="reading">Xem giải thích Reading</button>
+      <button class="btn btn-ghost" id="btnCopy">📋 Sao chép kết quả</button>
+      <button class="btn btn-ghost" id="btnRetry">🔄 Làm lại để luyện tập</button>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>Homework · Complete IELTS Bands 4–5 · Holidays with a difference — Bài làm được tự động lưu trên trình duyệt của em.</footer>
+
+<div class="toast" id="toast"></div>
+<div class="modal" id="modal"><div class="box"><h3 id="mTitle"></h3><div id="mBody"></div><div class="row" id="mRow"></div></div></div>
+
+<script>
+/* =========================================================
+   CẤU HÌNH — cô Mai có thể chỉnh ở đây
+   ========================================================= */
+const CONFIG = {
+  email: "maibuingoc.662@gmail.com",
+  // Đường dẫn file nghe (track 18). VD: "audio/track18.mp3" (đặt cùng thư mục trên GitHub). Để trống nếu gửi audio qua Teams.
+  audioSrc: "",
+  // Video YouTube cho phần Listening (ID trong link youtube.com/watch?v=...). Để trống nếu không dùng.
+  youtubeId: "ovTwHJA08mk",
+  // Đáp án Listening Q1–6 (nếu muốn máy tự chấm). VD: {1:["the bus"],2:["main gate"], ...}. Để null nếu cô tự chấm.
+  listeningKey: null,
+  storageKey: "hw_tribal_tourism_v1",
+  minWordsToPractise: 20
+};
+
+/* =========================================================
+   VOCABULARY DATA
+   ========================================================= */
+const V = [
+{w:"tourism",pos:"noun",ipa:"/ˈtʊərɪzəm/",g:"r",s:[
+ {d:"the business activity connected with providing accommodation, services and entertainment for people who are visiting a place for pleasure",vi:"ngành du lịch; hoạt động du lịch",ex:["*Tourism* is one of Vietnam's most important industries.","*Tribal tourism* is becoming more popular.","Many people believe that *mass tourism* harms the environment."]}],
+ note:"Danh từ không đếm được → không thêm -s, không nói 'a tourism'."},
+{w:"tourist",pos:"noun",ipa:"/ˈtʊərɪst/",g:"r",s:[
+ {d:"a person who is travelling or visiting a place for pleasure",vi:"khách du lịch",ex:["Hoi An is full of *tourists* in the summer.","Every year, millions of *tourists* visit Ha Long Bay."]},
+ {pos:"noun (before another noun)",d:"used before another noun to describe things connected with tourists",vi:"(thuộc) du lịch, dành cho khách du lịch",ex:["Hotel prices double during the *tourist season*.","The statue is now just another *tourist attraction*."]}],
+ note:"Người → tourist(s). Ngành / hoạt động → tourism."},
+{w:"tribal",pos:"adjective",ipa:"/ˈtraɪbl/",g:"r",s:[
+ {d:"connected with a tribe or tribes (= groups of people of the same race, language and customs)",vi:"(thuộc) bộ lạc, bộ tộc",ex:["They learned about *tribal* customs in the mountains.","She went on a *tribal* tourism holiday in Borneo."]}]},
+{w:"remote",pos:"adjective",ipa:"/rɪˈməʊt/",g:"r",s:[
+ {d:"(of a place) far away from places where other people live",vi:"xa xôi, hẻo lánh",ex:["Travellers go to *remote* destinations.","They live in a *remote* village in Ha Giang."]},
+ {d:"(of a chance or possibility) very small",vi:"(khả năng) rất nhỏ, mong manh",ex:["There is only a *remote* chance that the flight will be on time."]},
+ {d:"(of time) far away in the past or the future",vi:"xa xưa (thời gian)",ex:["These traditions go back to the *remote* past."]}]},
+{w:"destination",pos:"noun",ipa:"/ˌdestɪˈneɪʃn/",g:"r",s:[
+ {d:"a place to which somebody/something is going or being sent",vi:"điểm đến, nơi đến",ex:["Da Nang is a popular tourist *destination*.","We finally reached our *destination* after 26 hours."]}]},
+{w:"accommodation",pos:"noun",ipa:"/əˌkɒməˈdeɪʃn/",g:"r",s:[
+ {d:"a place to live, work or stay in",vi:"chỗ ở, nơi lưu trú",ex:["They stay in local *accommodation*.","The price includes flights and *accommodation*."]}],
+ note:"BrE: không đếm được. Chính tả: 2 chữ c + 2 chữ m (acCoMModation)."},
+{w:"facilities",pos:"noun (plural)",ipa:"/fəˈsɪlətiz/",g:"r",s:[
+ {d:"buildings, services, equipment, etc. that are provided for a particular purpose",vi:"cơ sở vật chất, tiện nghi",ex:["Travellers share *facilities* with local people.","The school has excellent sports *facilities*."]},
+ {pos:"noun (singular: facility)",d:"a natural ability to learn or do something easily",vi:"năng khiếu, khả năng làm gì dễ dàng",ex:["She has a *facility* for languages."]}]},
+{w:"value",pos:"noun / verb",ipa:"/ˈvæljuː/",g:"r",s:[
+ {pos:"noun (values – plural)",d:"beliefs about what is right and wrong and what is important in life",vi:"giá trị, quan niệm sống",ex:["People on a foreign exchange often share the same *values*.","Family is one of our most important *values*."]},
+ {pos:"noun",d:"how much something is worth in money or other goods",vi:"giá trị (bằng tiền)",ex:["The *value* of the house has doubled."]},
+ {pos:"verb",d:"to think that somebody/something is important",vi:"coi trọng, quý trọng",ex:["I really *value* your advice."]}]},
+{w:"lifestyle",pos:"noun",ipa:"/ˈlaɪfstaɪl/",g:"r",s:[
+ {d:"the way in which a person or a group of people lives and works",vi:"lối sống",ex:["The *lifestyle* there is very different from that at home.","Doing exercise is part of a healthy *lifestyle*."]}]},
+{w:"attraction",pos:"noun",ipa:"/əˈtrækʃn/",g:"r",s:[
+ {d:"a feature or quality that makes something seem interesting or enjoyable",vi:"điểm hấp dẫn, sức hút",ex:["Experiencing this lifestyle is the main *attraction*."]},
+ {d:"an interesting or enjoyable place to go or thing to do",vi:"điểm tham quan",ex:["The Old Quarter is Hanoi's top tourist *attraction*."]}]},
+{w:"convinced",pos:"adjective",ipa:"/kənˈvɪnst/",g:"r",s:[
+ {d:"completely sure about something",vi:"tin chắc, bị thuyết phục",ex:["Not everyone is *convinced* that tribal tourism is a good thing.","I'm *convinced* (that) she will pass the test."]}]},
+{w:"exploit",pos:"verb",ipa:"/ɪkˈsplɔɪt/",g:"r",s:[
+ {d:"to treat a person or situation as an opportunity to gain an advantage for yourself, in an unfair way",vi:"bóc lột, lợi dụng",ex:["Does tribal tourism help local people or *exploit* them?","Some factories *exploit* young workers."]},
+ {d:"to use something well in order to gain as much from it as possible",vi:"khai thác, tận dụng",ex:["The country needs to *exploit* its natural resources better."]}]},
+{w:"long-term",pos:"adjective",ipa:"/ˌlɒŋ ˈtɜːm/",g:"r",s:[
+ {d:"that will last or have an effect over a long period of time",vi:"dài hạn, lâu dài",ex:["The *long-term* effects have not been studied.","My *long-term* goal is to study abroad."]}],
+ note:"Trái nghĩa: short-term (ngắn hạn)."},
+{w:"spiritual",pos:"adjective",ipa:"/ˈspɪrɪtʃuəl/",g:"r",s:[
+ {d:"connected with the human spirit or religion, rather than the body or physical things",vi:"(thuộc) tâm linh, tinh thần",ex:["The statue has a special *spiritual* meaning for the tribe.","Temples are important *spiritual* places."]}]},
+{w:"exotic",pos:"adjective",ipa:"/ɪɡˈzɒtɪk/",g:"r",s:[
+ {d:"from or in another country, especially a tropical one; seeming exciting and unusual because it is connected with foreign countries",vi:"lạ và hấp dẫn, mang màu sắc xứ lạ",ex:["Is it possible to experience an *exotic* culture without harming it?","The market sells *exotic* fruits."]}]},
+{w:"maximise",pos:"verb",ipa:"/ˈmæksɪmaɪz/",g:"r",s:[
+ {d:"to increase something as much as possible",vi:"tối đa hoá, tăng tối đa",ex:["We can *maximise* the positive impacts.","Plan your time to *maximise* your score."]}],
+ note:"BrE: maximise · AmE: maximize."},
+{w:"minimise",pos:"verb",ipa:"/ˈmɪnɪmaɪz/",g:"r",s:[
+ {d:"to reduce something, especially something bad, to the lowest possible level",vi:"giảm thiểu, giảm đến mức thấp nhất",ex:["We should *minimise* the negative effects of tourism.","Wear a helmet to *minimise* the risk of injury."]}]},
+{w:"impact",pos:"noun",ipa:"/ˈɪmpækt/",g:"r",s:[
+ {d:"the powerful effect that something has on somebody/something",vi:"tác động, ảnh hưởng",ex:["Being comfortable has more of an environmental *impact*.","Tourism has a big *impact* on local people."]},
+ {d:"the act of one object hitting another; the force with which this happens",vi:"sự va chạm, lực va chạm",ex:["The glass broke on *impact*."]}],
+ note:"Collocation: have an impact on sth; positive / negative impact."},
+{w:"invest",pos:"verb",ipa:"/ɪnˈvest/",g:"r",s:[
+ {d:"to put money into something in order to make a profit or get an advantage",vi:"đầu tư (tiền)",ex:["The community can *invest* the money in local projects."]},
+ {d:"to spend time, energy, effort, etc. on something that you think is good or useful",vi:"bỏ (thời gian, công sức) vào việc gì",ex:["She *invested* a lot of time in learning English."]}],
+ note:"Cấu trúc: invest (sth) in sth."},
+{w:"respect",pos:"noun / verb",ipa:"/rɪˈspekt/",g:"r",s:[
+ {pos:"noun",d:"polite behaviour towards or care for somebody/something that you think is important",vi:"sự tôn trọng",ex:["The most important thing is to show *respect*."]},
+ {pos:"verb",d:"to be careful not to do something that is against a rule, custom, etc.",vi:"tôn trọng (quy tắc, phong tục)",ex:["Tourists should *respect* local traditions."]},
+ {pos:"noun (in this respect)",d:"a particular aspect or detail of something",vi:"khía cạnh, phương diện",ex:["In this *respect*, tribal tourism is different from a foreign exchange."]}]},
+{w:"custom",pos:"noun",ipa:"/ˈkʌstəm/",g:"r",s:[
+ {d:"an accepted way of behaving or of doing things in a society or a community",vi:"phong tục, tập quán",ex:["Learn about local *customs* and traditions.","It is a *custom* to give lucky money at Tết."]},
+ {pos:"noun (customs – plural)",d:"the place at an airport or a border where your bags are checked",vi:"hải quan",ex:["It took an hour to go through *customs*."]}]},
+{w:"tradition",pos:"noun",ipa:"/trəˈdɪʃn/",g:"r",s:[
+ {d:"a belief, custom or way of doing something that has existed for a long time among a particular group of people",vi:"truyền thống",ex:["Making bánh chưng is a Tết *tradition*.","By *tradition*, the statue is carried around the village once a year."]}]},
+{w:"guest",pos:"noun",ipa:"/ɡest/",g:"r",s:[
+ {d:"a person that you have invited to your house or to a particular event",vi:"khách (được mời)",ex:["Always remember you're a *guest*."]},
+ {d:"a person who is staying at a hotel, etc.",vi:"khách lưu trú (khách sạn)",ex:["Hotel *guests* can use the pool for free."]}]},
+{w:"unsuitable",pos:"adjective",ipa:"/ʌnˈsuːtəbl/",g:"r",s:[
+ {d:"not right or appropriate for a particular person, purpose or occasion",vi:"không phù hợp",ex:["They won't take anyone they feel is *unsuitable*.","This film is *unsuitable* for children."]}],
+ note:"Trái nghĩa: suitable /ˈsuːtəbl/ (phù hợp) — suitable for sb/sth."},
+{w:"in advance",pos:"phrase",ipa:"/ɪn ədˈvɑːns/",g:"r",s:[
+ {d:"before the time that is expected; before something happens",vi:"trước, từ trước",ex:["The more you know *in advance*, the better.","Book your tickets *in advance*."]}]},
+{w:"priceless",pos:"adjective",ipa:"/ˈpraɪsləs/",g:"r",s:[
+ {d:"extremely valuable or important",vi:"vô giá",ex:["The rewards of the trip are *priceless*."]},
+ {d:"(informal) very amusing",vi:"cực kỳ buồn cười",ex:["The look on his face was *priceless*!"]}],
+ note:"⚠ priceless ≠ worthless (vô giá trị)."},
+{w:"basic",pos:"adjective",ipa:"/ˈbeɪsɪk/",g:"r",s:[
+ {d:"of the simplest kind or at the simplest level; without anything extra",vi:"đơn sơ, tối giản",ex:["Travellers are surprised at how *basic* their facilities are."]},
+ {d:"forming the part of something that is most necessary and from which other things develop",vi:"cơ bản, nền tảng",ex:["You need *basic* grammar before you write essays."]}]},
+{w:"ethical",pos:"adjective",ipa:"/ˈeθɪkl/",g:"r",s:[
+ {d:"morally correct or acceptable",vi:"có đạo đức, đúng đạo lý",ex:["It was an *ethical* way to travel."]}]},
+{w:"resource",pos:"noun",ipa:"/rɪˈsɔːs/",g:"r",s:[
+ {d:"a supply of something such as water, energy or money that a country, an organization or a person has and can use",vi:"tài nguyên, nguồn lực",ex:["Being comfortable means you use more local *resources*."]},
+ {d:"something that you can use to help you achieve something, especially in education",vi:"nguồn tài liệu, tư liệu",ex:["This website is a great *resource* for IELTS students."]}]},
+{w:"environmental",pos:"adjective",ipa:"/ɪnˌvaɪrənˈmentl/",g:"r",s:[
+ {d:"connected with the natural conditions in which people, animals and plants live",vi:"(thuộc) môi trường",ex:["Mass tourism causes many *environmental* problems.","What is the *environmental* impact of flying?"]}]},
+{w:"mass",pos:"adjective / noun",ipa:"/mæs/",g:"r",s:[
+ {pos:"adjective",d:"affecting or done by a large number of people or things",vi:"đại trà, số đông",ex:["Many people believe that *mass* tourism causes environmental problems."]},
+ {pos:"noun",d:"a large amount or number of something",vi:"khối, đám đông",ex:["There was a *mass* of people at the beach."]}]},
+/* Key vocabulary – Part 1 */
+{w:"memorable",pos:"adjective",ipa:"/ˈmemərəbl/",g:"k1",s:[
+ {d:"special, good or unusual and therefore worth remembering or easy to remember",vi:"đáng nhớ, khó quên",ex:["It was a *memorable* trip.","The first two days were *memorable*, but for all the wrong reasons."]}]},
+{w:"package deal",pos:"noun",ipa:"/ˈpækɪdʒ diːl/",g:"k1",s:[
+ {d:"a set of things that must be accepted together; (also package holiday) a holiday organized by a company at a fixed price that includes the cost of travel, hotels, etc.",vi:"gói trọn gói (tour trọn gói)",ex:["I saw an advertisement for a *package deal* in the newspaper.","The *package deal* includes flights, hotel and meals."]}]},
+{w:"magical",pos:"adjective",ipa:"/ˈmædʒɪkl/",g:"k1",s:[
+ {d:"(informal) wonderful; very enjoyable",vi:"tuyệt diệu, kỳ diệu",ex:["Enjoy a *magical* two-week tour!","It was a *magical* evening by the sea."]},
+ {d:"containing magic; used in magic",vi:"có phép thuật",ex:["In the story, the ring has *magical* powers."]}]},
+{w:"sightseeing",pos:"noun",ipa:"/ˈsaɪtsiːɪŋ/",g:"k1",s:[
+ {d:"the activity of visiting interesting buildings and places as a tourist",vi:"việc tham quan, ngắm cảnh",ex:["We booked a two-week *sightseeing* tour.","We went *sightseeing* in Hue."]}],
+ note:"Collocation: go sightseeing."},
+{w:"tour guide",pos:"noun",ipa:"/ˈtʊə ɡaɪd/",g:"k1",s:[
+ {d:"a person whose job is to show tourists around places",vi:"hướng dẫn viên du lịch",ex:["The tour was led by a qualified, experienced *tour guide*."]}]},
+{w:"vacation",pos:"noun",ipa:"/vəˈkeɪʃn/",g:"k1",s:[
+ {d:"(especially North American English) a holiday, especially a period of time when you travel for pleasure",vi:"kỳ nghỉ",ex:["I really needed a *vacation*.","They're on *vacation* in Thailand."]},
+ {d:"(British English) one of the periods of time when universities or courts of law are closed",vi:"kỳ nghỉ (của trường đại học)",ex:["Many students work during the summer *vacation*."]}],
+ note:"BrE thường nói holiday; AmE nói vacation. Giọng Mỹ: /veɪˈkeɪʃn/."},
+{w:"delay",pos:"noun / verb",ipa:"/dɪˈleɪ/",g:"k1",s:[
+ {pos:"noun",d:"a period of time when somebody/something has to wait because of a problem that makes something slow or late",vi:"sự chậm trễ",ex:["There was a seven-hour *delay* for the flight."]},
+ {pos:"verb",d:"to make somebody/something late or force them to do something more slowly",vi:"làm chậm trễ",ex:["Our flight was *delayed* because of the storm."]},
+ {pos:"verb",d:"to not do something until a later time",vi:"hoãn lại",ex:["Don't *delay* – book your trip today!"]}]},
+{w:"aircraft",pos:"noun",ipa:"/ˈeəkrɑːft/",g:"k1",s:[
+ {d:"any vehicle that can fly and carry goods or passengers",vi:"máy bay, phương tiện bay",ex:["When the *aircraft* finally arrived, I almost decided not to get on it.","The airport can handle 50 *aircraft* an hour."]}],
+ note:"Số nhiều vẫn là aircraft (không thêm -s)."},
+{w:"capable",pos:"adjective",ipa:"/ˈkeɪpəbl/",g:"k1",s:[
+ {d:"capable of (doing) something: having the ability or qualities necessary for doing something",vi:"có khả năng (làm gì)",ex:["I didn't think the plane was *capable* of getting us there."]},
+ {d:"having the ability to do things well",vi:"giỏi, có năng lực",ex:["She is a very *capable* teacher."]}]},
+{w:"stressful",pos:"adjective",ipa:"/ˈstresfl/",g:"k1",s:[
+ {d:"causing a lot of anxiety and worry",vi:"căng thẳng, áp lực",ex:["I was beginning to find the whole thing a bit *stressful*.","Exams can be very *stressful*."]}]},
+/* Key vocabulary – Part 2 */
+{w:"abroad",pos:"adverb",ipa:"/əˈbrɔːd/",g:"k2",s:[
+ {d:"in or to a foreign country",vi:"ở / ra nước ngoài",ex:["I know that things are different *abroad*.","She wants to study *abroad* next year."]}],
+ note:"⚠ go abroad (KHÔNG nói go to abroad)."},
+{w:"breathtaking",pos:"adjective",ipa:"/ˈbreθteɪkɪŋ/",g:"k2",s:[
+ {d:"very exciting or impressive (usually in a pleasant way); very surprising",vi:"đẹp ngoạn mục, đẹp đến nghẹt thở",ex:["The view of the beach from my window was *breathtaking*."]}]},
+{w:"continent",pos:"noun",ipa:"/ˈkɒntɪnənt/",g:"k2",s:[
+ {d:"one of the large land masses of the earth such as Europe, Asia or Africa",vi:"châu lục, lục địa",ex:["We landed in every *continent* except Antarctica!"]},
+ {pos:"noun (the Continent)",d:"(British English) the main part of the continent of Europe, not including Britain or Ireland",vi:"lục địa châu Âu (không gồm Anh, Ireland)",ex:["They often spend their holidays on the *Continent*."]}]},
+{w:"resort",pos:"noun",ipa:"/rɪˈzɔːt/",g:"k2",s:[
+ {d:"a place where a lot of people go on holiday",vi:"khu nghỉ dưỡng",ex:["We reached the *resort* where we were going to stay.","Phu Quoc has many beach *resorts*."]},
+ {pos:"noun (a/the last resort)",d:"something that you do because everything else has failed",vi:"phương án cuối cùng",ex:["As a last *resort*, we slept at the airport."]}]},
+{w:"within reach",pos:"phrase",ipa:"/wɪˌðɪn ˈriːtʃ/",g:"k2",s:[
+ {d:"within (easy) reach (of something): close to something; easy to get to",vi:"gần, dễ đi tới",ex:["We were *within reach* of several restaurants."]},
+ {d:"possible to achieve",vi:"trong tầm tay, có thể đạt được",ex:["With more practice, band 5.0 is *within reach*."]}]},
+{w:"leisure activities",pos:"noun (plural)",ipa:"/ˈleʒə ækˈtɪvətiz/",g:"k2",s:[
+ {d:"things that you do for enjoyment in your free time",vi:"các hoạt động giải trí (lúc rảnh rỗi)",ex:["*Leisure activities*, such as sailing and beach volleyball, were available."]}],
+ note:"leisure: UK /ˈleʒə/ · US /ˈliːʒər/."},
+{w:"monument",pos:"noun",ipa:"/ˈmɒnjumənt/",g:"k2",s:[
+ {d:"a building, column, statue, etc. built to remind people of a famous person or event",vi:"tượng đài, đài tưởng niệm",ex:["There is a *monument* to the soldiers in the park."]},
+ {d:"a very old building or place that is historically important",vi:"di tích (lịch sử)",ex:["There were some interesting historical *monuments* in the area."]}]},
+{w:"urban",pos:"adjective",ipa:"/ˈɜːbən/",g:"k2",s:[
+ {d:"connected with a town or city",vi:"(thuộc) đô thị, thành thị",ex:["We were close to a large, busy *urban* area."]}],
+ note:"Trái nghĩa: rural (nông thôn)."},
+{w:"outdated",pos:"adjective",ipa:"/ˌaʊtˈdeɪtɪd/",g:"k2",s:[
+ {d:"no longer useful because of being old-fashioned",vi:"lỗi thời, cũ kỹ",ex:["The furniture was scruffy and *outdated*.","This information is *outdated*."]}]},
+{w:"evidence",pos:"noun",ipa:"/ˈevɪdəns/",g:"k2",s:[
+ {d:"the facts, signs or objects that make you believe that something is true",vi:"bằng chứng, dấu hiệu",ex:["There was *evidence* of mice under the beds.","Studies give *evidence* that the effects are negative."]},
+ {pos:"noun (law)",d:"the information that is used in a court of law to try to prove something",vi:"chứng cứ (trước toà)",ex:["She refused to give *evidence* in court."]}],
+ note:"Không đếm được: a piece of evidence (KHÔNG nói an evidence / evidences)."}
+];
+const GROUP_NAME = {r:"Reading", k1:"Key vocab 1", k2:"Key vocab 2"};
+
+/* =========================================================
+   ANSWER KEY + EXPLANATIONS
+   ========================================================= */
+const ITEMS = [
+ // Pre-reading
+ {sec:"pre",q:"a",key:["yes"],exp:"Tiêu đề <q>Holidays with a difference</q> và ¶2 so sánh với foreign exchange → khác các kiểu du lịch khác."},
+ {sec:"pre",q:"b",key:["yes"],exp:"¶1: <q>staying with local people and learning about their culture</q>."},
+ {sec:"pre",q:"c",key:["no"],exp:"Bài không nói tribal tourism nguy hiểm."},
+ {sec:"pre",q:"d",key:["yes"],exp:"Phụ đề: <q>becoming more popular</q>; ¶1: <q>this is set to change</q>."},
+ {sec:"pre",q:"e",key:["yes"],exp:"¶3–4: có thể <q>exploits them</q>, tác động <q>negative</q> với người dân địa phương."},
+ {sec:"pre",q:"f",key:["no"],exp:"Bài không nhắc đến giá cả của tour."},
+ // Summary 1–8
+ {sec:"summary",q:"1",key:["remote"],exp:"¶1: <q>travellers going to remote destinations</q> → places that are <b>remote</b>. Sau <i>are</i> cần tính từ."},
+ {sec:"summary",q:"2",key:["culture"],exp:"¶1: <q>learning about their culture and way of life</q>. <i>way of life</i> = <i>how people live</i>."},
+ {sec:"summary",q:"3",key:["one percent","1 percent","1%","one per cent","1 per cent"],exp:"¶1: <q>less than one percent of holidays</q>. Có thể viết <b>one percent</b> hoặc <b>1%</b>."},
+ {sec:"summary",q:"4",key:["values"],exp:"¶2: exchange = ở với người <q>share the same values</q> → tribal tourism thì khác <b>values</b>. <i>different ___</i> cần danh từ số nhiều."},
+ {sec:"summary",q:"5",key:["lifestyle","life style"],exp:"¶2: <q>the lifestyle is very different from that in their home location</q> → <i>not familiar with</i>."},
+ {sec:"summary",q:"6",key:["main attraction"],exp:"¶2: <q>experiencing this lifestyle is the main attraction</q>. Không viết <i>the main attraction</i> vì đã có <i>its</i>."},
+ {sec:"summary",q:"7",key:["local population","local populations"],exp:"¶3: <q>whether or not it helps the local population, or whether it exploits them</q> → <i>do not benefit</i>. Không thêm <i>the</i> (quá 2 từ)."},
+ {sec:"summary",q:"8",key:["studies"],exp:"¶3: <q>Where studies have been carried out, the effects have been found to be negative</q>. <i>show</i> không có -s → chủ ngữ số nhiều."},
+ // Ex 5
+ {sec:"ex5",q:"1",key:["C"],exp:"Dawn Baker (¶6): <q>They won't take anyone they feel is unsuitable.</q> = some people may be refused a place."},
+ // Matching 9–13
+ {sec:"match",q:"9",key:["B"],exp:"Hilary Waterhouse (¶5): <q>this does not mean you can act the way you might do back home</q> → phải thay đổi cách cư xử."},
+ {sec:"match",q:"10",key:["D"],exp:"Jamie White (¶7): <q>It's not for everyone</q> — nhà tranh, không nước, không điện."},
+ {sec:"match",q:"11",key:["B"],exp:"Hilary Waterhouse (¶5): <q>Tourists bring money to the community … invest in local projects</q>."},
+ {sec:"match",q:"12",key:["A"],exp:"Ian Coleman (¶4): bình thường tượng chỉ được rước <q>once a year</q>, nhưng nay du khách <q>pay money for them to bring the statue out</q>."},
+ {sec:"match",q:"13",key:["C"],exp:"Dawn Baker (¶6): <q>the more you know in advance, the more priceless they are</q>."},
+ // tourism / tourist
+ {sec:"tt",q:"1",key:["tourism"],exp:"<i>Tribal tourism</i> = một loại hình (ngành) du lịch."},
+ {sec:"tt",q:"2",key:["tourist"],exp:"<i>the tourist season</i>: tourist đứng trước danh từ <i>season</i> như tính từ."},
+ {sec:"tt",q:"3",key:["tourist"],exp:"<i>Tourist numbers</i> = số lượng khách du lịch (tourist + danh từ)."},
+ {sec:"tt",q:"4",key:["tourism"],exp:"Nói về ngành du lịch nói chung → <i>Tourism is …</i> (không đếm được, động từ số ít)."},
+ {sec:"tt",q:"5",key:["tourism"],exp:"<i>mass tourism</i> = du lịch đại trà (collocation)."},
+ {sec:"tt",q:"6",key:["tourists"],exp:"<i>the huge number of + danh từ số nhiều</i> → <b>tourists</b> (người, đếm được)."},
+ // Key vocab 1
+ {sec:"kv1",q:"1",key:["memorable"],exp:"<i>were ___, but for all the wrong reasons</i> → đáng nhớ nhưng vì lý do tệ."},
+ {sec:"kv1",q:"2",key:["package deal"],exp:"<i>an advertisement for a ___</i> → cần danh từ: <b>package deal</b> (tour trọn gói)."},
+ {sec:"kv1",q:"3",key:["magical"],exp:"<i>Enjoy a ___ two-week … tour</i> → tính từ khen ngợi trong quảng cáo."},
+ {sec:"kv1",q:"4",key:["sightseeing"],exp:"<i>a ___ tour</i> → <b>sightseeing tour</b> (tour tham quan)."},
+ {sec:"kv1",q:"5",key:["tour guide"],exp:"<i>accompanied by a qualified, experienced ___</i> → một người: <b>tour guide</b>."},
+ {sec:"kv1",q:"6",key:["vacation"],exp:"<i>I really needed a ___</i> → kỳ nghỉ."},
+ {sec:"kv1",q:"7",key:["delay"],exp:"<i>a seven-hour ___ for the flight</i> → sự chậm trễ."},
+ {sec:"kv1",q:"8",key:["aircraft"],exp:"<i>When the ___ finally arrived … get on it</i> → máy bay."},
+ {sec:"kv1",q:"9",key:["capable"],exp:"<i>be ___ of getting us there</i> → <b>capable of</b> + V-ing."},
+ {sec:"kv1",q:"10",key:["stressful"],exp:"<i>find the whole thing a bit ___</i> → căng thẳng."},
+ // Key vocab 2
+ {sec:"kv2",q:"11",key:["continent"],exp:"<i>every ___ except Antarctica</i> → châu lục."},
+ {sec:"kv2",q:"12",key:["resort"],exp:"<i>the ___ where we were going to stay</i> → khu nghỉ dưỡng."},
+ {sec:"kv2",q:"13",key:["breathtaking"],exp:"<i>the view of the beach … was ___</i> → đẹp ngoạn mục."},
+ {sec:"kv2",q:"14",key:["within reach"],exp:"<i>we were ___ of several restaurants</i> → <b>within reach of</b> = gần."},
+ {sec:"kv2",q:"15",key:["leisure activities"],exp:"<i>a lot of ___, such as sailing and beach volleyball</i> → hoạt động giải trí."},
+ {sec:"kv2",q:"16",key:["monuments"],exp:"<i>historical ___</i> → di tích lịch sử (số nhiều sau <i>some</i>)."},
+ {sec:"kv2",q:"17",key:["urban"],exp:"<i>a large, busy ___ area … quite noisy</i> → khu đô thị."},
+ {sec:"kv2",q:"18",key:["outdated"],exp:"<i>scruffy and ___</i> → cũ kỹ, lỗi thời."},
+ {sec:"kv2",q:"19",key:["evidence"],exp:"<i>there was ___ of mice</i> → dấu hiệu (danh từ không đếm được)."},
+ {sec:"kv2",q:"20",key:["abroad"],exp:"<i>things are different ___</i> → ở nước ngoài."},
+ // Listening ex 1
+ {sec:"lis1",q:"1",key:["c"],exp:"<i>get on ___</i> → lên một phương tiện (bus, coach…) → <b>c</b>."},
+ {sec:"lis1",q:"2",key:["e"],exp:"<i>Go to the ___ if you get separated</i> → điểm hẹn → <b>e</b>."},
+ {sec:"lis1",q:"3",key:["h"],exp:"<i>The ___ card entitles you to a discount</i> → thẻ giúp trả ít tiền hơn → <b>h</b>."},
+ {sec:"lis1",q:"4",key:["d"],exp:"<i>taking their ___</i> → take photos → thứ tạo ra bằng máy ảnh → <b>d</b>."},
+ {sec:"lis1",q:"5",key:["a"],exp:"<i>accept ___ less than the price</i> → một khoản tiền → <b>a</b>."},
+ {sec:"lis1",q:"6",key:["g"],exp:"<i>Avoid ___ the statue</i> → avoid + V-ing → việc không nên làm → <b>g</b>. (b và f không dùng)"}
+];
+const SECS = {
+ pre:{name:"Reading – Ex 1–2 (dự đoán)",tab:"reading"},
+ summary:{name:"Reading – Q1–8 Summary",tab:"reading"},
+ ex5:{name:"Reading – Ex 5 (ví dụ matching)",tab:"reading"},
+ match:{name:"Reading – Q9–13 Matching",tab:"reading"},
+ tt:{name:"Vocabulary – tourism/tourist",tab:"practice"},
+ kv1:{name:"Key vocabulary – Part 1",tab:"practice"},
+ kv2:{name:"Key vocabulary – Part 2",tab:"practice"},
+ lis1:{name:"Listening – Ex 1 (loại thông tin)",tab:"listening"}
+};
+if (CONFIG.listeningKey) {
+  SECS.lis2 = {name:"Listening – Q1–6",tab:"listening"};
+  for (const q in CONFIG.listeningKey) ITEMS.push({sec:"lis2",q:String(q),key:CONFIG.listeningKey[q].map(String),exp:"Đáp án trong bài nghe."});
+}
+const PLAN_HINTS = {
+ 1:["Tính từ (adjective)","¶1"],2:["Danh từ (noun)","¶1"],3:["Con số / phần trăm","¶1"],4:["Danh từ số nhiều","¶2"],
+ 5:["Danh từ số ít (sau a)","¶2"],6:["Danh từ / cụm danh từ","¶2"],7:["Danh từ chỉ người / nhóm người","¶3"],8:["Danh từ số nhiều (show không có -s)","¶3"]
+};
+const BANKS = {
+ kv1:["aircraft","capable","delay","magical","memorable","package deal","sightseeing","stressful","tour guide","vacation"],
+ kv2:["abroad","breathtaking","continent","evidence","leisure activities","monuments","outdated","resort","urban","within reach"]
+};
+const SPEAK = [
+ {q:"Would you like to go on a tribal tourism holiday? Why or why not?",
+  ph:["I'd love to … because …","I'm not sure I would, because …","The main attraction for me is …","It would be a memorable experience.","I'm not convinced that …"]},
+ {q:"Is tourism good or bad for local people in places like Sa Pa or Ha Giang? Give an example.",
+  ph:["On the one hand, tourists bring money to …","On the other hand, mass tourism can …","For example, …","Tourists should respect local customs and traditions.","It has a negative impact on …"]}
+];
+const COLLOCS = ["tribal tourism","mass tourism","tourist attraction","tourist destination","the tourist season","remote destinations","local accommodation","share the same values","the main attraction","long-term effects","environmental impact","show respect","local customs and traditions","in advance","go sightseeing","within easy reach of","leisure activities","historical monuments"];
+
+/* =========================================================
+   STATE
+   ========================================================= */
+const $ = (s, r=document) => r.querySelector(s);
+const $$ = (s, r=document) => [...r.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const DEF_STATE = () => ({name:"",ans:{},start:Date.now(),active:0,attempts:0,submitted:false,result:null,practiced:{},correct:{},accent:"en-GB",rate:0.85,spDur:{}});
+let S;
+try { S = Object.assign(DEF_STATE(), JSON.parse(localStorage.getItem(CONFIG.storageKey) || "{}")); } catch(e) { S = DEF_STATE(); }
+let saveT;
+function save(){
+  clearTimeout(saveT);
+  saveT = setTimeout(() => {
+    try { localStorage.setItem(CONFIG.storageKey, JSON.stringify(S)); $("#saveTxt").textContent = "💾 Đã lưu " + new Date().toLocaleTimeString("vi-VN",{hour:"2-digit",minute:"2-digit"}); }
+    catch(e) { $("#saveTxt").textContent = "⚠ Không lưu được"; }
+  }, 300);
+}
+// active time tracking (counts only while page visible & user active)
+let lastAct = Date.now();
+["input","click","keydown","scroll","touchstart"].forEach(ev => addEventListener(ev, () => {
+  const now = Date.now(); const gap = now - lastAct;
+  if (gap < 120000) S.active += gap; lastAct = now;
+}, {passive:true}));
+
+function toast(msg, ms=2600){ const t=$("#toast"); t.textContent=msg; t.classList.add("show"); clearTimeout(t._t); t._t=setTimeout(()=>t.classList.remove("show"),ms); }
+function modal(title, html, buttons){
+  return new Promise(res => {
+    $("#mTitle").textContent = title; $("#mBody").innerHTML = html; const row = $("#mRow"); row.innerHTML = "";
+    buttons.forEach(b => { const el = document.createElement("button"); el.className = "btn " + (b.cls||"btn-ghost"); el.textContent = b.label; el.onclick = () => { $("#modal").classList.remove("show"); res(b.val); }; row.appendChild(el); });
+    $("#modal").classList.add("show");
+  });
+}
+
+/* =========================================================
+   TABS
+   ========================================================= */
+function showTab(id){
+  $$(".panel").forEach(p => p.classList.toggle("active", p.id === "p-" + id));
+  $$(".tab").forEach(t => t.classList.toggle("active", t.dataset.tab === id));
+  const nav = $(".tabs"); const y = nav.getBoundingClientRect().top + scrollY;
+  if (scrollY > y) scrollTo({top:y, behavior:"smooth"});
+  const tb = $(`.tab[data-tab="${id}"]`); tb && tb.scrollIntoView({inline:"center",block:"nearest",behavior:"smooth"});
+  history.replaceState(null, "", "#" + id);
+  if (id === "submit") renderChecklist();
+}
+document.addEventListener("click", e => {
+  const g = e.target.closest("[data-goto]"); if (g) { showTab(g.dataset.goto); if (g.dataset.goto!=="submit" && g.closest(".hero")) $(".tabs").scrollIntoView({behavior:"smooth"}); }
+  const t = e.target.closest(".tab"); if (t) showTab(t.dataset.tab);
+});
+
+/* =========================================================
+   TEXT NORMALISING & WORD LIMIT
+   ========================================================= */
+const norm = s => String(s||"").toLowerCase().replace(/[’‘`]/g,"'").replace(/[.,!?;:"()]/g," ").replace(/\s+/g," ").trim();
+function countWords(v){
+  const toks = norm(v).split(" ").filter(Boolean);
+  let words=0, nums=0;
+  toks.forEach(t => /^\d[\d.,]*%?$/.test(t) ? nums++ : words++);
+  return {words, nums};
+}
+
+/* =========================================================
+   BUILD GAPS, CHOICES, BANKS
+   ========================================================= */
+$$("[data-gap]").forEach(sp => {
+  const [sec,q] = sp.dataset.gap.split(":"); const k = sec + "-" + q;
+  const limit = sp.dataset.limit === "1";
+  const wide = ["kv1","kv2"].includes(sec) ? " wide" : "";
+  sp.outerHTML = `<span class="gap${wide}" data-item="${k}"><b class="qn">${q}</b><input type="text" data-k="${k}" data-sec="${sec}" ${limit?'data-limit="1"':""} autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Câu ${q}"><span class="fix"></span><span class="warn">⚠ Quá 2 từ / 1 số</span></span>`;
+});
+$$("[data-choice]").forEach(box => {
+  const [sec,q] = box.dataset.choice.split(":");
+  const opts = box.dataset.opts.split("|"); const labels = (box.dataset.labels||box.dataset.opts).split("|");
+  box.classList.add("choices","lockable"); box.dataset.item = sec + "-" + q;
+  box.innerHTML = opts.map((o,i) => `<button type="button" data-val="${esc(o)}">${esc(labels[i])}</button>`).join("");
+});
+document.addEventListener("click", e => {
+  const b = e.target.closest(".choices button"); if (!b || S.submitted) return;
+  const box = b.parentElement; const k = box.dataset.item;
+  box.querySelectorAll("button").forEach(x => x.classList.toggle("sel", x === b));
+  S.ans[k] = b.dataset.val; save(); updateProgress();
+});
+// word banks
+let lastGap = {};
+Object.entries(BANKS).forEach(([sec, words]) => {
+  const bank = $(`[data-bank="${sec}"]`);
+  words.forEach(w => { const b = document.createElement("button"); b.type="button"; b.textContent = w; b.dataset.w = w; bank.appendChild(b); });
+  bank.addEventListener("mousedown", e => e.preventDefault());
+  bank.addEventListener("click", e => {
+    const b = e.target.closest("button[data-w]"); if (!b || S.submitted) return;
+    let inp = lastGap[sec];
+    if (!inp || inp.value.trim()) inp = $$(`input[data-sec="${sec}"]`).find(i => !i.value.trim()) || inp;
+    if (!inp) return;
+    inp.value = b.dataset.w; inp.dispatchEvent(new Event("input",{bubbles:true}));
+    const all = $$(`input[data-sec="${sec}"]`); const nx = all.slice(all.indexOf(inp)+1).find(i => !i.value.trim());
+    if (nx) { nx.focus({preventScroll:true}); lastGap[sec] = nx; }
+  });
+});
+document.addEventListener("focusin", e => { const i = e.target; if (i.matches && i.matches("input[data-sec]")) lastGap[i.dataset.sec] = i; });
+function updateBanks(){
+  Object.keys(BANKS).forEach(sec => {
+    const vals = $$(`input[data-sec="${sec}"]`).map(i => norm(i.value));
+    $$(`[data-bank="${sec}"] button[data-w]`).forEach(b => b.classList.toggle("used", vals.includes(norm(b.dataset.w))));
+  });
+}
+// plan table
+(function(){
+  const t = $("#planTable");
+  const types = ["Tính từ (adjective)","Danh từ số ít","Danh từ số nhiều","Danh từ / cụm danh từ","Con số / phần trăm","Động từ (verb)"];
+  for (let i=1;i<=8;i++){
+    const tr = document.createElement("tr");
+    tr.innerHTML = `<td>${i}</td><td><select data-k="plan-${i}-t"><option value="">—</option>${types.map(x=>`<option>${x}</option>`).join("")}</select></td>
+      <td><select data-k="plan-${i}-p"><option value="">—</option>${[1,2,3,4,5,6,7].map(x=>`<option>¶${x}</option>`).join("")}</select></td>
+      <td class="hint">${PLAN_HINTS[i][0]} · ${PLAN_HINTS[i][1]}</td>`;
+    t.appendChild(tr);
+  }
+  $("#btnPlan").onclick = () => { t.classList.toggle("show"); $("#btnPlan").textContent = t.classList.contains("show") ? "🙈 Ẩn gợi ý" : "👀 Xem gợi ý"; };
+})();
+
+/* =========================================================
+   INPUT BINDING
+   ========================================================= */
+function onField(e){
+  const el = e.target;
+  if (el.dataset.bind === "name") { S.name = el.value; $$('[data-bind="name"]').forEach(x => { if (x!==el) x.value = el.value; }); save(); return; }
+  const k = el.dataset.k; if (!k) return;
+  S.ans[k] = el.value; save();
+  if (el.dataset.limit) { const c = countWords(el.value); el.closest(".gap").classList.toggle("over", c.words>2 || c.nums>1); }
+  if (el.dataset.sec) { updateBanks(); updateProgress(); }
+}
+document.addEventListener("input", onField);
+document.addEventListener("change", onField);
+
+function restore(){
+  $$('[data-bind="name"]').forEach(x => x.value = S.name || "");
+  $$("[data-k]").forEach(el => { const v = S.ans[el.dataset.k]; if (v != null) { el.value = v; if (el.dataset.limit) { const c = countWords(v); el.closest(".gap").classList.toggle("over", c.words>2||c.nums>1); } } });
+  $$(".choices[data-item]").forEach(box => { const v = S.ans[box.dataset.item]; box.querySelectorAll("button").forEach(b => b.classList.toggle("sel", b.dataset.val === v)); });
+  updateBanks();
+}
+
+/* =========================================================
+   PROGRESS
+   ========================================================= */
+const answered = it => String(S.ans[it.sec+"-"+it.q] ?? "").trim() !== "";
+function updateProgress(){
+  const total = ITEMS.length; const done = ITEMS.filter(answered).length;
+  $("#progBar").style.width = (done/total*100) + "%";
+  $("#progTxt").textContent = `${done} / ${total} câu đã làm`;
+  ["reading","practice","listening"].forEach(tab => {
+    const its = ITEMS.filter(i => SECS[i.sec].tab === tab); const d = its.filter(answered).length;
+    const el = $("#cnt-"+tab); el.textContent = `${d}/${its.length}`; el.classList.toggle("done", d===its.length);
+  });
+  const p = Object.keys(S.practiced).length; const c = Object.keys(S.correct).length;
+  $("#cnt-vocab").textContent = `${p}/${V.length}`; $("#cnt-vocab").classList.toggle("done", p >= CONFIG.minWordsToPractise);
+  $("#stPract").textContent = p; $("#stCorrect").textContent = c;
+}
+
+/* =========================================================
+   TEXT-TO-SPEECH
+   ========================================================= */
+let voices = [];
+function loadVoices(){ try { voices = speechSynthesis.getVoices(); } catch(e) {} }
+if ("speechSynthesis" in window) { loadVoices(); speechSynthesis.onvoiceschanged = loadVoices; }
+function pickVoice(lang){
+  const pref = lang === "en-GB"
+    ? ["Google UK English Female","Google UK English Male","Microsoft Sonia","Microsoft Libby","Microsoft Hazel","Serena","Daniel","Kate","Arthur","Martha"]
+    : ["Google US English","Microsoft Aria","Microsoft Jenny","Microsoft Guy","Samantha","Alex","Microsoft Zira","Aaron","Nicky"];
+  for (const p of pref) { const v = voices.find(v => v.name.includes(p) && v.lang.replace("_","-").startsWith(lang.slice(0,2))); if (v) return v; }
+  return voices.find(v => v.lang.replace("_","-") === lang) || voices.find(v => v.lang.startsWith("en"));
+}
+function speak(text, rate){
+  return new Promise(res => {
+    if (!("speechSynthesis" in window)) { toast("Trình duyệt này không hỗ trợ đọc. Hãy dùng Chrome hoặc Edge."); return res(); }
+    speechSynthesis.cancel();
+    setTimeout(() => {
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = S.accent; const v = pickVoice(S.accent); if (v) u.voice = v;
+      u.rate = rate || S.rate; u.onend = u.onerror = () => res();
+      speechSynthesis.speak(u);
+    }, 60);
+  });
+}
+
+/* =========================================================
+   RECORDER
+   ========================================================= */
+const Rec = {stream:null, ctx:null, analyser:null, mime:"", cur:null};
+async function recInit(){
+  if (Rec.stream) return;
+  if (!navigator.mediaDevices || !window.MediaRecorder) throw new Error("unsupported");
+  Rec.stream = await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}});
+  const cands = ["audio/webm;codecs=opus","audio/webm","audio/mp4","audio/ogg;codecs=opus"];
+  Rec.mime = cands.find(m => MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(m)) || "";
+  try { Rec.ctx = new (window.AudioContext||window.webkitAudioContext)(); const src = Rec.ctx.createMediaStreamSource(Rec.stream); Rec.analyser = Rec.ctx.createAnalyser(); Rec.analyser.fftSize = 512; src.connect(Rec.analyser); } catch(e) {}
+}
+function micError(e){
+  const m = String(e && (e.name||e.message) || e);
+  if (m === "unsupported") toast("Trình duyệt chưa hỗ trợ ghi âm. Hãy mở bằng Chrome/Edge/Safari mới nhất.", 4500);
+  else if (/NotAllowed|Permission/i.test(m)) toast("Em chưa cho phép micro. Bấm biểu tượng 🔒 cạnh thanh địa chỉ → cho phép Microphone rồi thử lại.", 5500);
+  else if (/NotFound/i.test(m)) toast("Không tìm thấy micro trên thiết bị.", 4000);
+  else toast("Không ghi âm được: " + m, 4500);
+}
+async function record(maxMs, meterEl, onTick){
+  await recInit();
+  if (Rec.ctx && Rec.ctx.state === "suspended") { try { await Rec.ctx.resume(); } catch(e){} }
+  if (Rec.cur) Rec.cur.stop();
+  speechSynthesis && speechSynthesis.cancel();
+  const chunks = []; const mr = new MediaRecorder(Rec.stream, Rec.mime ? {mimeType:Rec.mime} : undefined);
+  const t0 = Date.now(); let raf, tm;
+  const buf = Rec.analyser ? new Uint8Array(Rec.analyser.fftSize) : null;
+  const loop = () => {
+    if (buf && meterEl) { Rec.analyser.getByteTimeDomainData(buf); let s=0; for (const x of buf){ const d=(x-128)/128; s+=d*d; } meterEl.style.setProperty("--lvl", Math.min(1, Math.sqrt(s/buf.length)*4).toFixed(3)); }
+    onTick && onTick(Date.now()-t0);
+    raf = requestAnimationFrame(loop);
+  };
+  return new Promise((resolve, reject) => {
+    mr.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); };
+    mr.onstop = () => { cancelAnimationFrame(raf); clearTimeout(tm); Rec.cur = null; meterEl && meterEl.style.setProperty("--lvl",0); resolve({blob:new Blob(chunks,{type:mr.mimeType||Rec.mime||"audio/webm"}), ms:Date.now()-t0}); };
+    mr.onerror = e => reject(e.error || e);
+    mr.start(); Rec.cur = {stop:()=>{ if (mr.state !== "inactive") mr.stop(); }};
+    tm = setTimeout(() => Rec.cur && Rec.cur.stop(), maxMs); loop();
+  });
+}
+function playBlob(url){ return new Promise(res => { const a = new Audio(url); a.onended = a.onerror = () => res(); a.play().catch(()=>res()); }); }
+
+/* =========================================================
+   SPEECH RECOGNITION CHECK
+   ========================================================= */
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+const normTok = s => norm(s).replace(/-/g," ").replace(/is(e|ed|es|ing)\b/g,"iz$1").split(" ").filter(Boolean).map(t => t.replace(/s$/,""));
+function heardOk(transcript, target){ const got = normTok(transcript); return normTok(target).every(t => got.includes(t)); }
+
+/* =========================================================
+   VOCAB CARDS
+   ========================================================= */
+const blobs = {};
+const exHtml = s => esc(s).replace(/\*(.+?)\*/g, "<mark>$1</mark>");
+const exText = s => s.replace(/\*/g, "");
+function renderVocab(){
+  $("#vgrid").innerHTML = V.map((v,i) => `
+  <article class="vcard${S.practiced[v.w]?" practiced":""}${S.correct[v.w]?" correct":""}" data-i="${i}" data-g="${v.g}">
+    <div class="badges"><span class="b1">🎙 Đã luyện</span><span class="b2">🎯 Đọc đúng</span></div>
+    <div class="vtop"><div><h3 class="vw">${esc(v.w)}</h3><div class="vmeta"><span class="pos">${esc(v.pos)}</span><span class="ipa">${esc(v.ipa)}</span></div></div><span class="vgroup">${GROUP_NAME[v.g]}</span></div>
+    <div class="vbtns">
+      <button class="ib" data-act="say" title="Nghe mẫu">🔊 Nghe</button>
+      <button class="ib" data-act="slow" title="Nghe chậm">🐢</button>
+      <button class="ib rec" data-act="rec" title="Ghi âm">🎙 Ghi âm</button>
+      <button class="ib" data-act="play" title="Nghe lại giọng em" ${blobs[i]?"":"disabled"}>▶ Nghe lại</button>
+      <button class="ib" data-act="cmp" title="Nghe mẫu rồi nghe giọng em" ${blobs[i]?"":"disabled"}>🔁 So sánh</button>
+      ${SR ? `<button class="ib" data-act="check" title="Máy nghe và chấm">🎯 Chấm</button>` : ""}
+    </div>
+    <div class="meter"><i></i></div>
+    <div class="vfb"></div>
+    <ol class="senses">${v.s.map((s,j) => `
+      <li>${v.s.length>1||s.pos ? `<span class="sn">${v.s.length>1?`Nghĩa ${j+1}`:""}${s.pos?` · <i>${esc(s.pos)}</i>`:""}</span>`:""}
+        <p class="def">${esc(s.d)}</p><p class="vi">${esc(s.vi)}</p>
+        <ul class="exs">${s.ex.map(x => `<li><button data-act="ex" data-text="${esc(exText(x))}" aria-label="Nghe câu ví dụ">🔊</button><span>${exHtml(x)}</span></li>`).join("")}</ul>
+      </li>`).join("")}</ol>
+    ${v.note ? `<div class="vnote">📌 ${esc(v.note)}</div>` : ""}
+    <a class="oxf" target="_blank" rel="noopener" href="https://www.oxfordlearnersdictionaries.com/search/english/?q=${encodeURIComponent(v.w)}">Xem trên Oxford Learner's Dictionaries ↗</a>
+  </article>`).join("") + `<div class="empty" id="vEmpty" style="display:none">Không có từ nào phù hợp.</div>`;
+  filterVocab();
+}
+let vFilter = "all";
+function filterVocab(){
+  const q = norm($("#vSearch").value); let shown = 0;
+  $$(".vcard").forEach(c => {
+    const v = V[c.dataset.i];
+    const okG = vFilter==="all" || (vFilter==="todo" ? !S.practiced[v.w] : v.g===vFilter);
+    const hay = norm(v.w + " " + v.s.map(s=>s.vi+" "+s.d).join(" "));
+    const ok = okG && (!q || hay.includes(q)); c.style.display = ok ? "" : "none"; if (ok) shown++;
+  });
+  $("#vEmpty").style.display = shown ? "none" : "";
+}
+$("#grpFilter").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; vFilter = b.dataset.g; $$("#grpFilter button").forEach(x => x.classList.toggle("on", x===b)); filterVocab(); });
+$("#vSearch").addEventListener("input", filterVocab);
+$("#accentPick").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; S.accent = b.dataset.a; save(); $$("#accentPick button").forEach(x => x.classList.toggle("on", x===b)); toast(S.accent==="en-GB"?"Giọng Anh (UK) 🇬🇧":"Giọng Mỹ (US) 🇺🇸"); });
+$("#ratePick").addEventListener("change", e => { S.rate = +e.target.value; save(); });
+$("#hideVi").addEventListener("change", e => $("#vgrid").classList.toggle("hide-vi", e.target.checked));
+$("#vgrid").addEventListener("click", async e => {
+  const vi = e.target.closest(".vi"); if (vi && $("#vgrid").classList.contains("hide-vi")) { vi.classList.toggle("peek"); return; }
+  const b = e.target.closest("[data-act]"); if (!b) return;
+  const card = b.closest(".vcard"); const i = +card.dataset.i; const v = V[i]; const fb = $(".vfb", card);
+  const setFb = (cls, html) => { fb.className = "vfb show " + cls; fb.innerHTML = html; };
+  switch (b.dataset.act) {
+    case "say": speak(v.w); break;
+    case "slow": speak(v.w, 0.55); break;
+    case "ex": speak(b.dataset.text); break;
+    case "rec": {
+      if (Rec.cur && card.classList.contains("recording")) { Rec.cur.stop(); return; }
+      try {
+        card.classList.add("recording"); b.classList.add("on"); b.innerHTML = "⏹ Dừng";
+        setFb("info", "🎙 Đang ghi âm… hãy đọc to: <b>" + esc(v.w) + "</b>");
+        const {blob, ms} = await record(5000, $(".meter", card));
+        if (blobs[i]) URL.revokeObjectURL(blobs[i]);
+        blobs[i] = URL.createObjectURL(blob);
+        $$('[data-act="play"],[data-act="cmp"]', card).forEach(x => x.disabled = false);
+        if (ms > 400) { S.practiced[v.w] = true; card.classList.add("practiced"); save(); updateProgress(); }
+        setFb("ok", "✅ Đã ghi âm! Bấm <b>🔁 So sánh</b> để nghe mẫu rồi nghe giọng em.");
+      } catch(err) { micError(err); fb.className = "vfb"; }
+      finally { card.classList.remove("recording"); b.classList.remove("on"); b.innerHTML = "🎙 Ghi âm"; }
+      break;
+    }
+    case "play": if (blobs[i]) playBlob(blobs[i]); break;
+    case "cmp": if (blobs[i]) { setFb("info","🔊 Mẫu → 🎙 Giọng em"); await speak(v.w); await new Promise(r=>setTimeout(r,350)); await playBlob(blobs[i]); fb.className="vfb"; } break;
+    case "check": {
+      if (!SR) return;
+      const r = new SR(); r.lang = S.accent; r.interimResults = false; r.maxAlternatives = 5;
+      b.classList.add("listening"); b.innerHTML = "👂 Đang nghe…"; setFb("info","👂 Hãy đọc to từ <b>" + esc(v.w) + "</b> ngay bây giờ…");
+      r.onresult = ev => {
+        const alts = [...ev.results[0]].map(a => a.transcript);
+        if (alts.some(t => heardOk(t, v.w))) { S.correct[v.w] = true; S.practiced[v.w] = true; card.classList.add("correct","practiced"); save(); updateProgress(); setFb("ok", `🎯 Tuyệt! Máy nghe được: “${esc(alts[0])}”`); }
+        else setFb("no", `🤔 Máy nghe thành: “${esc(alts[0]||"…")}”. Nghe mẫu 🐢 và thử lại — chú ý trọng âm ${esc(v.ipa)}.`);
+      };
+      r.onerror = ev => setFb("no", ev.error==="not-allowed" ? "Em chưa cho phép micro." : ev.error==="no-speech" ? "Máy chưa nghe thấy gì, em thử nói to hơn nhé." : ev.error==="network" ? "Tính năng chấm cần kết nối Internet." : "Lỗi: " + esc(ev.error));
+      r.onend = () => { b.classList.remove("listening"); b.innerHTML = "🎯 Chấm"; };
+      try { r.start(); } catch(err) { r.onend(); }
+      break;
+    }
+  }
+});
+
+/* =========================================================
+   THEORY extras: mini quiz + collocations
+   ========================================================= */
+[["main attraction",true,"2 từ → hợp lệ."],["the main attraction",false,"3 từ (the + main + attraction) → quá giới hạn."],["1%",true,"1 con số → hợp lệ."],["very different lifestyle",false,"3 từ → quá giới hạn."],["26 hours",true,"1 số + 1 từ → hợp lệ."]].forEach(([t,ok,why]) => {
+  const row = document.createElement("div"); row.className = "mini-row";
+  row.innerHTML = `<code>${esc(t)}</code><div class="opts"><button data-v="1">✓ Hợp lệ</button><button data-v="0">✗ Không</button></div><div class="why">${esc(why)}</div>`;
+  row.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; row.classList.remove("ok","no"); row.classList.add((b.dataset.v==="1")===ok ? "ok" : "no"); });
+  $("#miniQuiz").appendChild(row);
+});
+$("#collocs").innerHTML = COLLOCS.map(c => `<button class="say-chip" data-say="${esc(c)}">🔊 ${esc(c)}</button>`).join("");
+document.addEventListener("click", e => { const c = e.target.closest("[data-say]"); if (c) speak(c.dataset.say); });
+
+/* =========================================================
+   READING tools: highlight / underline
+   ========================================================= */
+let savedRange = null;
+document.addEventListener("selectionchange", () => {
+  const s = getSelection(); if (!s.rangeCount || s.isCollapsed) return;
+  const r = s.getRangeAt(0); const node = r.commonAncestorContainer.nodeType === 1 ? r.commonAncestorContainer : r.commonAncestorContainer.parentElement;
+  if (node && node.closest(".hl-zone")) savedRange = r.cloneRange();
+});
+$$("[data-mark]").forEach(b => {
+  b.addEventListener("mousedown", e => e.preventDefault());
+  b.addEventListener("click", () => {
+    if (!savedRange || savedRange.collapsed) { toast("Hãy bôi đen (chọn) một đoạn chữ trong bài hoặc câu hỏi trước nhé."); return; }
+    const span = document.createElement("span"); span.className = "hl " + b.dataset.mark;
+    try { savedRange.surroundContents(span); } catch(err) { const f = savedRange.extractContents(); span.appendChild(f); savedRange.insertNode(span); }
+    getSelection().removeAllRanges(); savedRange = null;
+  });
+});
+document.addEventListener("click", e => {
+  const h = e.target.closest(".hl"); if (!h || !getSelection().isCollapsed) return;
+  const p = h.parentNode; while (h.firstChild) p.insertBefore(h.firstChild, h); p.removeChild(h); p.normalize();
+});
+$("#btnClearHl").onclick = () => $$(".hl").forEach(h => { const p = h.parentNode; while (h.firstChild) p.insertBefore(h.firstChild, h); p.removeChild(h); p.normalize(); });
+$("#btnNames").onclick = () => { const on = $("#passage").classList.toggle("show-names"); $("#btnNames").textContent = on ? "👤 Ẩn tên người" : "👤 Hiện tên người"; };
+let reading = false;
+$("#btnReadAloud").onclick = async () => {
+  if (reading) { speechSynthesis.cancel(); reading = false; $("#btnReadAloud").textContent = "🔊 Nghe bài đọc"; return; }
+  reading = true; $("#btnReadAloud").textContent = "⏹ Dừng đọc";
+  const paras = $$("#passage p").map(p => p.textContent.replace(/^\d+/,"").trim());
+  for (const t of paras) { if (!reading) break; for (const s of t.match(/[^.!?]+[.!?]+['’]?|.+$/g) || []) { if (!reading) break; await speak(s.trim()); } }
+  reading = false; $("#btnReadAloud").textContent = "🔊 Nghe bài đọc";
+};
+
+/* =========================================================
+   LISTENING audio slot
+   ========================================================= */
+if (CONFIG.youtubeId) {
+  const id = encodeURIComponent(CONFIG.youtubeId);
+  $("#audioBox").classList.add("yt");
+  $("#audioSlot").innerHTML = `<div style="font-weight:600;margin-bottom:8px">Track 18 · Complete IELTS Bands 4–5 <span style="opacity:.8;font-weight:400">— nghe tối đa 2 lần như trong phòng thi</span></div>
+    <div class="yt-frame"><iframe src="https://www.youtube-nocookie.com/embed/${id}?rel=0&modestbranding=1&playsinline=1" title="Listening – Track 18" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe></div>
+    <a href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener" style="color:#ffd58a;font-size:13.5px;display:inline-block;margin-top:8px">Video không phát được? Mở trên YouTube ↗</a>`;
+} else if (CONFIG.audioSrc) {
+  $("#audioSlot").innerHTML = `<div style="font-weight:600;margin-bottom:6px">Track 18 · Complete IELTS Bands 4–5</div><audio controls preload="none" src="${esc(CONFIG.audioSrc)}" style="width:100%"></audio>`;
+} else {
+  $("#audioSlot").innerHTML = `<div style="font-weight:600">Track 18 · Complete IELTS Bands 4–5</div><div style="opacity:.85;font-size:14.5px">Dùng file nghe cô gửi trên Teams (track 18). Nghe <b>tối đa 2 lần</b> như trong phòng thi.</div>`;
+}
+if (CONFIG.listeningKey) $("#lisNote").textContent = "Phần này được chấm tự động sau khi em nộp bài.";
+
+/* =========================================================
+   SPEAKING
+   ========================================================= */
+const spBlobs = {};
+$("#spGrid").innerHTML = SPEAK.map((s,i) => `
+  <div class="card sp-card" data-sp="${i+1}">
+    <span class="tag">Question ${i+1}</span>
+    <div class="sp-q">${esc(s.q)} <button class="ib" data-say="${esc(s.q)}" style="vertical-align:middle">🔊</button></div>
+    <div><b style="font-size:14px">Cụm từ gợi ý (bấm để nghe):</b><div class="phrases" style="margin-top:6px">${s.ph.map(p=>`<button class="say-chip" data-say="${esc(p.replace(/…/g,""))}">${esc(p)}</button>`).join("")}</div></div>
+    <textarea data-k="sp-${i+1}" placeholder="Ghi chú ý chính (gạch đầu dòng, tiếng Anh)…"></textarea>
+    <div class="rec-ui">
+      <button class="rec-big" data-sprec aria-label="Ghi âm">🎙</button>
+      <span class="timer">0:00</span>
+      <span style="font-size:13.5px;color:var(--muted);flex:1 1 140px" data-sphint>Bấm để ghi âm (tối đa 2 phút)</span>
+      <div class="meter"><i></i></div>
+      <audio controls style="display:none"></audio>
+      <a class="ib" data-spdl style="display:none;text-decoration:none">⬇ Tải file</a>
+    </div>
+  </div>`).join("");
+$("#spGrid").addEventListener("click", async e => {
+  const b = e.target.closest("[data-sprec]"); if (!b) return;
+  const card = b.closest("[data-sp]"); const n = card.dataset.sp;
+  if (Rec.cur && b.classList.contains("on")) { Rec.cur.stop(); return; }
+  const timer = $(".timer", card); const hint = $("[data-sphint]", card);
+  try {
+    b.classList.add("on"); b.textContent = "⏹"; hint.textContent = "Đang ghi âm… bấm ⏹ để dừng";
+    const fmt = ms => `${Math.floor(ms/60000)}:${String(Math.floor(ms/1000)%60).padStart(2,"0")}`;
+    const {blob, ms} = await record(120000, $(".meter", card), ms => timer.textContent = fmt(ms));
+    if (spBlobs[n]) URL.revokeObjectURL(spBlobs[n]);
+    spBlobs[n] = URL.createObjectURL(blob);
+    const au = $("audio", card); au.src = spBlobs[n]; au.style.display = "";
+    const ext = /mp4/.test(blob.type) ? "m4a" : /ogg/.test(blob.type) ? "ogg" : "webm";
+    const dl = $("[data-spdl]", card); dl.href = spBlobs[n]; dl.download = `Speaking_Q${n}_${(S.name||"student").replace(/[^\p{L}\p{N}]+/gu,"_")}.${ext}`; dl.style.display = "";
+    S.spDur[n] = Math.max(S.spDur[n]||0, Math.round(ms/1000)); save();
+    hint.textContent = "✅ Nghe lại và ghi âm lần nữa nếu muốn tốt hơn.";
+  } catch(err) { micError(err); hint.textContent = "Bấm để ghi âm (tối đa 2 phút)"; }
+  finally { b.classList.remove("on"); b.textContent = "🎙"; }
+});
+
+/* =========================================================
+   GRADING
+   ========================================================= */
+function grade(){
+  const per = {}; let score = 0;
+  ITEMS.forEach(it => {
+    const v = S.ans[it.sec+"-"+it.q] ?? "";
+    const isChoice = ["pre","ex5","match","lis1"].includes(it.sec);
+    let ok;
+    if (isChoice) ok = it.key.includes(v);
+    else { const n = norm(v); ok = it.key.some(k => norm(k) === n); if (ok && it.sec==="summary") { const c = countWords(v); if (c.words>2||c.nums>1) ok = false; } }
+    it._ok = ok; it._v = v;
+    per[it.sec] = per[it.sec] || {s:0,t:0}; per[it.sec].t++; if (ok) { per[it.sec].s++; score++; }
+  });
+  return {score, total:ITEMS.length, per};
+}
+function showMarks(){
+  ITEMS.forEach(it => {
+    const k = it.sec + "-" + it.q;
+    const gap = $(`.gap[data-item="${k}"]`);
+    if (gap) { gap.classList.remove("ok","bad"); gap.classList.add(it._ok ? "ok" : "bad"); $(".fix", gap).textContent = "→ " + it.key[0]; $("input", gap).readOnly = true; }
+    const box = $(`.choices[data-item="${k}"]`);
+    if (box) box.querySelectorAll("button").forEach(b => { b.disabled = true; b.classList.toggle("correct", it.key.includes(b.dataset.val)); b.classList.toggle("wrong", b.dataset.val === it._v && !it._ok); });
+  });
+  Object.keys(SECS).forEach(sec => {
+    const el = $(`[data-review="${sec}"]`); if (!el) return;
+    const its = ITEMS.filter(i => i.sec === sec); const s = its.filter(i => i._ok).length;
+    const lab = v => sec==="pre" ? (v==="yes"?"Có":v==="no"?"Không":v) : v;
+    el.innerHTML = `<details ${s<its.length?"open":""}><summary>📝 Đáp án & giải thích — ${s}/${its.length} câu đúng</summary>${its.map(i => `
+      <div class="rv ${i._ok?"":"bad"}"><span class="q">${esc(i.q)}</span><span class="ans">Em chọn: <b>${esc(lab(i._v)||"(bỏ trống)")}</b> ${i._ok?"✅":`❌ → Đáp án: <b>${esc(lab(i.key[0]))}</b>`}</span><span class="exp">${i.exp}</span></div>`).join("")}</details>`;
+  });
+  const l2 = $('[data-review="lis2"]');
+  if (l2 && !CONFIG.listeningKey) l2.innerHTML = `<details><summary>🎧 Phần này cô sẽ chấm và gửi nhận xét</summary></details>`;
+  $$("textarea[data-k], select[data-k]").forEach(x => { if (!x.closest(".sp-card") && !x.closest("#p-submit")) x.readOnly = true; });
+}
+function clearMarks(){
+  $$(".gap").forEach(g => { g.classList.remove("ok","bad"); $("input", g).readOnly = false; });
+  $$(".choices button").forEach(b => { b.disabled = false; b.classList.remove("correct","wrong"); });
+  $$(".review").forEach(r => r.innerHTML = "");
+  $$("textarea[data-k]").forEach(x => x.readOnly = false);
+}
+
+/* =========================================================
+   SUBMIT
+   ========================================================= */
+function renderChecklist(){
+  const rows = Object.entries(SECS).map(([sec,m]) => { const its = ITEMS.filter(i => i.sec===sec); const d = its.filter(answered).length; return `<li class="${d===its.length?"full":""}"><span>${esc(m.name)}</span><b>${d}/${its.length}</b></li>`; });
+  if (!CONFIG.listeningKey) { const d = [1,2,3,4,5,6].filter(q => (S.ans["lis2-"+q]||"").trim()).length; rows.push(`<li class="${d===6?"full":""}"><span>Listening – Q1–6 (cô chấm)</span><b>${d}/6</b></li>`); }
+  const p = Object.keys(S.practiced).length; rows.push(`<li class="${p>=CONFIG.minWordsToPractise?"full":""}"><span>Từ vựng đã ghi âm (mục tiêu ≥ ${CONFIG.minWordsToPractise})</span><b>${p}/${V.length}</b></li>`);
+  const sp = Object.keys(S.spDur).length; rows.push(`<li class="${sp===2?"full":""}"><span>Speaking đã ghi âm</span><b>${sp}/2</b></li>`);
+  $("#checkList").innerHTML = rows.join("");
+  const left = ITEMS.filter(i => !answered(i)).length; const w = $("#msgWarn");
+  if (S.submitted) { w.className = "msg ok show"; w.textContent = "✅ Em đã nộp bài. Có thể bấm “Làm lại để luyện tập” ở dưới."; }
+  else if (left) { w.className = "msg warn show"; w.textContent = `Em còn ${left} câu chưa làm.`; }
+  else w.className = "msg";
+  $("#btnSubmit").disabled = S.submitted;
+}
+const vlab = (sec,v) => sec==="pre" ? ({yes:"Có",no:"Không"}[v]||v) : v;
+const fmtSec = sec => ITEMS.filter(i => i.sec===sec).map(i => `${i.q}. ${vlab(sec,i._v)||"—"} ${i._ok?"✓":"✗ ("+vlab(sec,i.key[0])+")"}`).join("  |  ");
+function buildReport(r){
+  const mins = Math.max(1, Math.round(S.active/60000));
+  const corr = Object.keys(S.correct); const pr = Object.keys(S.practiced);
+  const data = {
+    "_subject": `[Homework] Tribal tourism – ${S.name} – ${r.score}/${r.total}`,
+    "_template": "table", "_captcha": "false",
+    "Học sinh": S.name,
+    "Thời điểm nộp": new Date().toLocaleString("vi-VN"),
+    "Lần nộp": String(S.attempts + 1),
+    "Thời gian làm bài (ước tính)": mins + " phút",
+    "TỔNG ĐIỂM (tự chấm)": `${r.score}/${r.total} (${Math.round(r.score/r.total*100)}%)`
+  };
+  Object.entries(SECS).forEach(([sec,m]) => { data[`${m.name} — ${r.per[sec].s}/${r.per[sec].t}`] = fmtSec(sec); });
+  data["Ex 5 – câu chứng minh"] = S.ans.ex5ev || "—";
+  if (!CONFIG.listeningKey) data["Listening Q1–6 (cô chấm)"] = [1,2,3,4,5,6].map(q => `${q}. ${S.ans["lis2-"+q]||"—"}`).join("  |  ");
+  data["Phát âm – số từ đã ghi âm"] = `${pr.length}/${V.length}`;
+  data["Phát âm – từ máy chấm đúng 🎯"] = corr.length ? `${corr.length}: ${corr.join(", ")}` : "0";
+  data["Phát âm – từ chưa luyện"] = V.filter(v => !S.practiced[v.w]).map(v => v.w).join(", ") || "Đã luyện hết";
+  SPEAK.forEach((s,i) => { data[`Speaking Q${i+1} – ghi chú`] = S.ans["sp-"+(i+1)] || "—"; data[`Speaking Q${i+1} – ghi âm`] = S.spDur[i+1] ? `Có (${S.spDur[i+1]} giây)` : "Chưa ghi âm"; });
+  data["Phần thấy khó nhất"] = S.ans.hard || "—";
+  data["Câu hỏi / lời nhắn"] = S.ans.question || "—";
+  return data;
+}
+function reportText(d){ return Object.entries(d).filter(([k]) => !k.startsWith("_")).map(([k,v]) => `${k}: ${v}`).join("\n"); }
+function showResult(r){
+  $("#resultCard").classList.add("show");
+  const pct = Math.round(r.score/r.total*100);
+  $("#ring").style.setProperty("--p", pct); $("#scoreBig").textContent = r.score; $("#scoreSmall").textContent = `/ ${r.total} câu · ${pct}%`;
+  $("#breakdown").innerHTML = Object.entries(SECS).map(([sec,m]) => { const x = r.per[sec]; return `<div class="bd"><span>${esc(m.name)}</span><b>${x.s}/${x.t}</b><div class="b"><i style="width:${x.s/x.t*100}%"></i></div></div>`; }).join("");
+}
+$("#btnSubmit").onclick = async () => {
+  if (!(S.name||"").trim() || S.name.trim().length < 2) { toast("Em hãy nhập họ và tên trước khi nộp nhé."); $("#nameSub").focus(); return; }
+  const left = ITEMS.filter(i => !answered(i)).length; const pr = Object.keys(S.practiced).length;
+  let warn = "";
+  if (left) warn += `<p>• Còn <b>${left}</b> câu chưa làm.</p>`;
+  if (pr < CONFIG.minWordsToPractise) warn += `<p>• Em mới ghi âm <b>${pr}</b> từ (mục tiêu ${CONFIG.minWordsToPractise}).</p>`;
+  const ok = await modal("Nộp bài?", (warn || "<p>Em đã làm đủ các phần. 👏</p>") + "<p>Sau khi nộp, em sẽ thấy đáp án và không sửa được bài này nữa.</p>",
+    [{label:"Quay lại làm tiếp",val:false},{label:"📨 Nộp bài",val:true,cls:"btn-terra"}]);
+  if (!ok) return;
+  const r = grade(); const data = buildReport(r);
+  const btn = $("#btnSubmit"); const msg = $("#msgSend");
+  btn.disabled = true; btn.innerHTML = `<span class="spin"></span> Đang gửi…`; msg.className = "msg";
+  try {
+    const res = await fetch(`https://formsubmit.co/ajax/${CONFIG.email}`, {method:"POST", headers:{"Content-Type":"application/json","Accept":"application/json"}, body:JSON.stringify(data)});
+    const j = await res.json().catch(() => ({}));
+    if (!res.ok || !(j.success === true || j.success === "true")) throw new Error(j.message || ("HTTP " + res.status));
+    S.attempts++; S.submitted = true; S.result = r; save();
+    document.body.classList.add("submitted"); showMarks(); showResult(r); renderChecklist();
+    msg.className = "msg ok show"; msg.innerHTML = "✅ Đã gửi bài cho cô thành công! Kéo xuống để xem kết quả.";
+    $("#resultCard").scrollIntoView({behavior:"smooth", block:"start"});
+  } catch(err) {
+    const m = String(err.message||err);
+    msg.className = "msg err show";
+    msg.innerHTML = (/activat/i.test(m) ? "⚠ Hệ thống nộp bài chưa được cô kích hoạt. Em hãy báo cô nhé." : "⚠ Chưa gửi được bài (" + esc(m) + "). Kiểm tra mạng rồi bấm Nộp bài lại.")
+      + `<br><button class="btn btn-ghost" style="margin-top:8px" id="btnCopyFail">📋 Sao chép bài làm để gửi cô qua Teams</button>`;
+    $("#btnCopyFail").onclick = () => copyText(reportText(data));
+    btn.disabled = false; btn.innerHTML = "📨 Nộp bài";
+  }
+  if (S.submitted) btn.innerHTML = "✅ Đã nộp";
+};
+function copyText(t){ (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => toast("Đã sao chép! Dán vào tin nhắn Teams gửi cô."), () => { const ta = document.createElement("textarea"); ta.value = t; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove(); toast("Đã sao chép!"); }); }
+$("#btnCopy").onclick = () => { const r = grade(); copyText(reportText(buildReport(r))); };
+$("#btnRetry").onclick = async () => {
+  const ok = await modal("Làm lại?", "<p>Bài làm hiện tại sẽ được xoá để em luyện lại (bài đã nộp vẫn được cô lưu). Từ vựng đã luyện vẫn giữ nguyên.</p>", [{label:"Huỷ",val:false},{label:"🔄 Làm lại",val:true,cls:"btn-teal"}]);
+  if (!ok) return;
+  const keep = {hard:S.ans.hard, question:""};
+  S.ans = keep; S.submitted = false; S.result = null; save();
+  document.body.classList.remove("submitted"); clearMarks();
+  $$("[data-k]").forEach(el => el.value = ""); restore();
+  $("#resultCard").classList.remove("show"); $("#msgSend").className = "msg"; $("#btnSubmit").innerHTML = "📨 Nộp bài";
+  updateProgress(); renderChecklist(); showTab("reading");
+};
+
+/* =========================================================
+   INIT
+   ========================================================= */
+renderVocab(); restore(); updateProgress();
+$$("#accentPick button").forEach(x => x.classList.toggle("on", x.dataset.a === S.accent));
+$("#ratePick").value = String(S.rate);
+if (S.submitted && S.result) { document.body.classList.add("submitted"); grade(); showMarks(); showResult(S.result); $("#btnSubmit").innerHTML = "✅ Đã nộp"; }
+const startTab = location.hash.slice(1);
+if (startTab && $("#p-" + startTab)) showTab(startTab);
+renderChecklist();
+</script>
+</body>
+</html>
